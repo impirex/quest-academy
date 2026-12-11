@@ -1,0 +1,12 @@
+# Same form as the Moodle root .htaccess. A bare Require here was returned as 500.
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(config\.php|lib\.php)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^(config\.php|lib\.php)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>

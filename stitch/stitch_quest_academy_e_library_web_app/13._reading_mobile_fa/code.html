@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مطالعه موبایل: علم اللاهوت النظامي — کتابخانه کوئست آکادمی</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003889',
+        'on-primary': '#FFFFFF',
+        'surface': '#F5F7FB',
+        'on-surface': '#17263E',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#17263E',
+        'on-surface-variant': '#475569',
+        'surface-muted': '#EDF1F7',
+        'on-surface-muted': '#17263E',
+        'outline': '#DCE3EE',
+        'outline-strong': '#64748B',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Noto Naskh Arabic"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'arabic': ['"Noto Naskh Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'arabic-headline': ['28px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-title': ['22px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-lg': ['18px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-md': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-sm': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-label': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Header with Single Menu Toggle -->
+  <header class="w-full bg-surface-container border-b border-outline">
+    <div class="px-gutter-md h-14 flex items-center justify-between">
+      <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">کتابخانه کوئست آکادمی</span>
+      <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu-panel" aria-label="منو" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center bg-surface-container text-on-surface border border-outline rounded p-gutter-xs hover:bg-surface-muted">
+        <span class="material-symbols-outlined text-title-md">menu</span>
+      </button>
+    </div>
+
+    <div id="mobile-menu-panel" class="hidden border-t border-outline bg-surface-container px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+      <nav aria-label="ناوبری موبایل" class="flex flex-col gap-gutter-xs">
+        <a href="../02-search-fa/SearchFa.html" aria-current="page" class="py-gutter-xs font-label text-label-lg text-primary font-semibold">کتابخانه</a>
+        <a href="../02-search-fa/SearchFa.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">جستجو</a>
+        <a href="../07-favorites-fa/FavoritesFa.html" class="py-gutter-xs font-label text-label-lg text-on-surface-variant">علاقه‌مندی‌ها</a>
+      </nav>
+      <div class="pt-gutter-sm border-t border-outline flex items-center justify-between">
+        <div class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+          <a href="ReadingMobileFa.html" aria-current="true" class="text-on-surface font-semibold">فارسی</a>
+          <span aria-hidden="true">|</span>
+          <a href="../11-reading-ar/ReadingAr.html" class="font-arabic text-on-surface-variant">العربية</a>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">سارا رضایی</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+    <!-- Page comes FIRST -->
+    <section class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-baseline justify-between gap-gutter-sm pb-gutter-sm border-b border-outline">
+        <h1 class="font-arabic text-arabic-title text-on-surface"><bdi data-design-text-token="arabic-title">علم اللاهوت النظامي</bdi></h1>
+        <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm text-on-surface-variant tabular-nums">صفحه ۱۲ از ۴۸۰</span>
+      </div>
+
+      <article class="flex flex-col gap-gutter-sm">
+        <h2 class="font-arabic text-arabic-label text-on-surface"><bdi>الفصل الثالث: معنى الكفارة وضرورتها</bdi></h2>
+        <p class="font-arabic text-arabic-md text-on-surface leading-relaxed">
+          <bdi>إن الكفارة في جوهرها هي العمل الذي قام به المسيح لإرضاء عدالة الله، وإزالة الحاجز الذي أقامته الخطية بين الخالق والإنسان، لكي تتحقق المصالحة الكاملة.</bdi>
+        </p>
+        <p class="font-arabic text-arabic-md text-on-surface leading-relaxed">
+          <bdi>ولا يُفهم من هذا أن الآب كان متردداً في محبته، بل إن المحبة الإلهية هي التي أعدت الفداء، غير أن قداسة الله تقتضي أن يُدان الإثم قبل أن يُغفر للمذنب التائب.</bdi>
+        </p>
+      </article>
+
+      <div class="flex items-center justify-between pt-gutter-sm border-t border-outline">
+        <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-surface-container text-on-surface border border-outline-strong rounded px-gutter-md py-gutter-xs font-label text-label-sm">
+          <span data-design-text-token="label-sm">صفحهٔ قبل</span>
+        </button>
+        <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-surface-container text-on-surface border border-outline-strong rounded px-gutter-md py-gutter-xs font-label text-label-sm">
+          <span data-design-text-token="label-sm">صفحهٔ بعد</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Collapsible: Notes -->
+    <details class="bg-surface-container border border-outline rounded-md">
+      <summary class="px-gutter-md py-gutter-md font-headline text-title-md text-on-surface cursor-pointer select-none flex items-center justify-between">
+        <span data-design-text-token="title-md">یادداشت‌های این کتاب</span>
+        <span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+      </summary>
+      <div class="px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline flex flex-col gap-gutter-sm">
+        <form onsubmit="saveNoteMobile(event)" class="flex flex-col gap-gutter-sm">
+          <textarea id="note-input-mobile" rows="2" placeholder="یادداشتی برای این صفحه بنویس..." class="w-full bg-surface-container text-on-surface placeholder:text-on-surface-variant border border-outline-strong rounded px-gutter-sm py-gutter-xs font-body text-body-sm"></textarea>
+          <div class="flex justify-end">
+            <button type="submit" class="bg-primary text-on-primary rounded px-gutter-md py-gutter-xs font-label text-label-sm">ذخیره</button>
+          </div>
+        </form>
+        <ul id="notes-list-mobile" class="divide-y divide-outline border-t border-outline pt-gutter-xs">
+          <li class="py-gutter-xs">
+            <div class="note-view flex flex-col gap-gutter-xs">
+              <div class="flex justify-between gap-gutter-sm font-body text-body-sm">
+                <span class="note-text text-on-surface">تفاوت قدوسیت و عدالت الهی</span>
+                <span class="shrink-0 text-on-surface-variant tabular-nums">صفحهٔ ۸</span>
+              </div>
+              <div class="flex items-center justify-end gap-gutter-md">
+                <button type="button" onclick="editNoteMobile(this)" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">ویرایش</button>
+                <button type="button" onclick="deleteNoteMobile(this)" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">حذف</button>
+              </div>
+            </div>
+          </li>
+          <li class="py-gutter-xs">
+            <div class="note-view flex flex-col gap-gutter-xs">
+              <div class="flex justify-between gap-gutter-sm font-body text-body-sm">
+                <span class="note-text text-on-surface">کفاره به‌عنوان رفع مانع گناه</span>
+                <span class="shrink-0 text-on-surface-variant tabular-nums">صفحهٔ ۱۲</span>
+              </div>
+              <div class="flex items-center justify-end gap-gutter-md">
+                <button type="button" onclick="editNoteMobile(this)" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">ویرایش</button>
+                <button type="button" onclick="deleteNoteMobile(this)" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">حذف</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <p id="notes-empty-mobile" class="hidden font-body text-body-sm text-on-surface-variant pt-gutter-xs border-t border-outline">هنوز برای این کتاب یادداشتی ننوشته‌ای</p>
+      </div>
+    </details>
+
+    <!-- Collapsible: Review -->
+    <details class="bg-surface-container border border-outline rounded-md">
+      <summary class="px-gutter-md py-gutter-md font-headline text-title-md text-on-surface cursor-pointer select-none flex items-center justify-between">
+        <span data-design-text-token="title-md">نقد من</span>
+        <span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+      </summary>
+      <div class="px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline flex flex-col gap-gutter-sm">
+        <form id="review-form-mobile" onsubmit="saveReviewMobile(event)" class="flex flex-col gap-gutter-sm">
+          <textarea id="review-input-mobile" rows="2" placeholder="دیدگاه کلی خودت دربارهٔ این کتاب..." class="w-full bg-surface-container text-on-surface placeholder:text-on-surface-variant border border-outline-strong rounded px-gutter-sm py-gutter-xs font-body text-body-sm"></textarea>
+          <div class="flex justify-end">
+            <button type="submit" class="bg-surface-container text-on-surface border border-outline-strong rounded px-gutter-md py-gutter-xs font-label text-label-sm">ذخیرهٔ نقد</button>
+          </div>
+        </form>
+        <div id="review-display-mobile" class="hidden flex flex-col gap-gutter-sm">
+          <p id="review-saved-text-mobile" class="font-body text-body-sm text-on-surface text-pretty"></p>
+          <div class="flex items-center justify-end gap-gutter-md pt-gutter-xs border-t border-outline">
+            <button type="button" onclick="editReviewMobile()" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">ویرایش</button>
+            <button type="button" onclick="deleteReviewMobile()" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">حذف</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Collapsible: Smart Assistant for this book -->
+    <details open class="bg-surface-container border border-outline rounded-md">
+      <summary class="px-gutter-md py-gutter-md font-headline text-title-md text-on-surface cursor-pointer select-none flex items-center justify-between">
+        <span data-design-text-token="title-md">دستیار هوشمند این کتاب</span>
+        <span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+      </summary>
+      <div class="px-gutter-md pb-gutter-md pt-gutter-xs border-t border-outline flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">فصل سوم · صفحهٔ ۱۲</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface border border-outline rounded-full px-gutter-sm py-gutter-xs">فقط همین کتاب</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <input type="text" value="کفاره را در این کتاب چطور تعریف کرده؟" class="flex-1 min-w-0 bg-surface-container text-on-surface border border-outline-strong rounded px-gutter-sm py-gutter-xs font-body text-body-sm">
+          <button type="button" class="shrink-0 bg-primary text-on-primary rounded px-gutter-md py-gutter-xs font-label text-label-sm">بپرس</button>
+        </div>
+        <p class="font-body text-body-sm text-on-surface text-pretty">
+          نویسنده کفاره را کاری می‌داند که مسیح برای برآوردن عدالت الهی انجام داد. از نگاه این کتاب، کفاره مانعِ ناشی از گناه را میان خدا و انسان برمی‌دارد. نتیجهٔ آن باز شدن راه آشتی و پذیرش توبه‌کننده است.
+        </p>
+        <blockquote class="bg-surface border border-outline rounded p-gutter-sm flex flex-col gap-gutter-xs">
+          <p class="font-arabic text-arabic-sm text-on-surface"><bdi>«إن الكفارة في جوهرها هي العمل الذي قام به المسيح لإرضاء عدالة الله، وإزالة الحاجز الذي أقامته الخطية بين الخالق والإنسان، لكي تتحقق المصالحة الكاملة.»</bdi></p>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline">
+            <button type="button" class="font-label text-label-sm text-on-surface underline">رفتن به صفحهٔ ۱۲</button>
+            <button type="button" class="font-label text-label-sm text-on-surface-variant">ذخیره در یادداشت‌ها</button>
+          </div>
+        </blockquote>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    function toggleMobileMenu() {
+      var btn = document.getElementById('mobile-menu-btn');
+      var panel = document.getElementById('mobile-menu-panel');
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      panel.classList.toggle('hidden');
+    }
+    function syncEmptyNotesMobile() {
+      var list = document.getElementById('notes-list-mobile');
+      var empty = document.getElementById('notes-empty-mobile');
+      if (list.children.length === 0) {
+        list.classList.add('hidden');
+        empty.classList.remove('hidden');
+      } else {
+        list.classList.remove('hidden');
+        empty.classList.add('hidden');
+      }
+    }
+    function saveNoteMobile(e) {
+      e.preventDefault();
+      var input = document.getElementById('note-input-mobile');
+      if (!input.value.trim()) return;
+      var li = document.createElement('li');
+      li.className = 'py-gutter-xs';
+      li.innerHTML = '<div class="note-view flex flex-col gap-gutter-xs"><div class="flex justify-between gap-gutter-sm font-body text-body-sm"><span class="note-text text-on-surface">' + input.value.trim().replace(/</g, '&lt;') + '</span><span class="shrink-0 text-on-surface-variant tabular-nums">صفحهٔ ۱۲</span></div><div class="flex items-center justify-end gap-gutter-md"><button type="button" onclick="editNoteMobile(this)" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">ویرایش</button><button type="button" onclick="deleteNoteMobile(this)" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">حذف</button></div></div>';
+      document.getElementById('notes-list-mobile').appendChild(li);
+      syncEmptyNotesMobile();
+      input.value = '';
+    }
+    function editNoteMobile(btn) {
+      var li = btn.closest('li');
+      var view = li.querySelector('.note-view');
+      var text = li.querySelector('.note-text').textContent;
+      view.classList.add('hidden');
+      var editor = document.createElement('div');
+      editor.className = 'note-editor flex flex-col gap-gutter-xs';
+      editor.innerHTML = '<textarea rows="2" class="w-full bg-surface-container text-on-surface border border-outline-strong rounded px-gutter-sm py-gutter-xs font-body text-body-sm">' + text.replace(/</g, '&lt;') + '</textarea><div class="flex items-center justify-end gap-gutter-sm"><button type="button" onclick="cancelEditNoteMobile(this)" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">انصراف</button><button type="button" onclick="confirmEditNoteMobile(this)" class="bg-primary text-on-primary rounded px-gutter-sm py-gutter-xs font-label text-label-sm">ذخیره</button></div>';
+      li.appendChild(editor);
+    }
+    function confirmEditNoteMobile(btn) {
+      var li = btn.closest('li');
+      var editor = li.querySelector('.note-editor');
+      var val = editor.querySelector('textarea').value.trim();
+      if (val) li.querySelector('.note-text').textContent = val;
+      editor.remove();
+      li.querySelector('.note-view').classList.remove('hidden');
+    }
+    function cancelEditNoteMobile(btn) {
+      var li = btn.closest('li');
+      li.querySelector('.note-editor').remove();
+      li.querySelector('.note-view').classList.remove('hidden');
+    }
+    function deleteNoteMobile(btn) {
+      if (!confirm('مطمئنی می‌خواهی این یادداشت را حذف کنی؟')) return;
+      btn.closest('li').remove();
+      syncEmptyNotesMobile();
+    }
+    function saveReviewMobile(e) {
+      e.preventDefault();
+      var input = document.getElementById('review-input-mobile');
+      if (!input.value.trim()) return;
+      document.getElementById('review-saved-text-mobile').textContent = input.value.trim();
+      document.getElementById('review-form-mobile').classList.add('hidden');
+      document.getElementById('review-display-mobile').classList.remove('hidden');
+    }
+    function editReviewMobile() {
+      document.getElementById('review-input-mobile').value = document.getElementById('review-saved-text-mobile').textContent;
+      document.getElementById('review-display-mobile').classList.add('hidden');
+      document.getElementById('review-form-mobile').classList.remove('hidden');
+    }
+    function deleteReviewMobile() {
+      if (!confirm('مطمئنی می‌خواهی نقدت را حذف کنی؟')) return;
+      document.getElementById('review-saved-text-mobile').textContent = '';
+      document.getElementById('review-input-mobile').value = '';
+      document.getElementById('review-display-mobile').classList.add('hidden');
+      document.getElementById('review-form-mobile').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جستجو — کتابخانه کوئست آکادمی</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003889',
+        'on-primary': '#FFFFFF',
+        'surface': '#F5F7FB',
+        'on-surface': '#17263E',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#17263E',
+        'on-surface-variant': '#475569',
+        'surface-muted': '#EDF1F7',
+        'on-surface-muted': '#17263E',
+        'outline': '#DCE3EE',
+        'outline-strong': '#64748B',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Noto Naskh Arabic"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'arabic': ['"Noto Naskh Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'arabic-headline': ['28px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-title': ['22px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-lg': ['18px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-md': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-sm': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-label': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Header -->
+  <header class="w-full bg-surface-container border-b border-outline">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+      <nav aria-label="ناوبری اصلی" class="flex items-center gap-gutter-lg h-full">
+        <a href="../02-search-fa/SearchFa.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-variant hover:text-on-surface border-b-2 border-transparent">
+          <span data-design-text-token="label-lg">کتابخانه</span>
+        </a>
+        <a href="SearchFa.html" aria-current="page" class="h-full inline-flex items-center font-label text-label-lg text-primary font-semibold border-b-2 border-primary">
+          <span data-design-text-token="label-lg">جستجو</span>
+        </a>
+        <a href="../07-favorites-fa/FavoritesFa.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-variant hover:text-on-surface border-b-2 border-transparent">
+          <span data-design-text-token="label-lg">علاقه‌مندی‌ها</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+          <a href="SearchFa.html" aria-current="true" class="text-on-surface font-semibold px-gutter-xs py-gutter-xs">
+            <span data-design-text-token="label-sm">فارسی</span>
+          </a>
+          <span aria-hidden="true">|</span>
+          <a href="../10-search-ar/SearchAr.html" class="text-on-surface-variant hover:text-on-surface px-gutter-xs py-gutter-xs font-arabic text-arabic-sm">
+            <span data-design-text-token="arabic-sm">العربية</span>
+          </a>
+        </div>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">سارا رضایی</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+    <!-- Single Search Field -->
+    <section class="bg-surface-container border border-outline rounded-md p-gutter-lg">
+      <form action="../03-search-results-fa/SearchResultsFa.html" method="get" class="flex items-center gap-gutter-md">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center flex-1">
+          <span class="sr-only">جستجو یا پرسش از کتابدار</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant absolute start-3 pointer-events-none">search</span>
+          <input type="search" name="q" placeholder="عنوان، نویسنده، یا از کتابدار بپرس" class="w-full bg-surface-container text-on-surface placeholder:text-on-surface-variant border border-outline-strong rounded ps-10 pe-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="shrink-0 inline-flex items-center justify-center bg-primary text-on-primary border border-primary rounded px-gutter-lg py-gutter-sm font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">جستجو</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Recently Opened Books -->
+    <section class="flex flex-col gap-gutter-md">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">آخرین کتاب‌هایی که باز کردی</h1>
+
+      <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="bg-surface-container border border-outline rounded-md divide-y divide-outline">
+        <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md hover:bg-surface transition-colors duration-state-change">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <a href="../05-book-detail-fa/BookDetailFa.html" class="font-arabic text-arabic-title text-on-surface hover:underline">
+              <bdi data-design-text-token="arabic-title">علم اللاهوت النظامي</bdi>
+            </a>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              <bdi>جيمس انس</bdi> · عربی · <bdi dir="ltr">Systematic Theology and Church History</bdi>
+            </span>
+          </div>
+          <a href="../06-reading-fa/ReadingFa.html" data-component-id="button-primary-sm" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center bg-primary text-on-primary border border-primary rounded px-gutter-md py-gutter-xs font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">خواندن</span>
+          </a>
+        </li>
+
+        <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md hover:bg-surface transition-colors duration-state-change">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <a href="../05-book-detail-fa/BookDetailFa.html" class="font-arabic text-arabic-title text-on-surface hover:underline">
+              <bdi data-design-text-token="arabic-title">رسالة العبرانيين</bdi>
+            </a>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              — · عربی · <bdi dir="ltr">Biblical Theology</bdi>
+            </span>
+          </div>
+          <a href="../06-reading-fa/ReadingFa.html" data-component-id="button-primary-sm" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center bg-primary text-on-primary border border-primary rounded px-gutter-md py-gutter-xs font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">خواندن</span>
+          </a>
+        </li>
+
+        <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md hover:bg-surface transition-colors duration-state-change">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <a href="../05-book-detail-fa/BookDetailFa.html" class="font-arabic text-arabic-title text-on-surface hover:underline">
+              <bdi data-design-text-token="arabic-title">الصلاة</bdi>
+            </a>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              <bdi>تيموثي كلر</bdi> · عربی · <bdi dir="ltr">Discipleship</bdi>
+            </span>
+          </div>
+          <a href="../06-reading-fa/ReadingFa.html" data-component-id="button-primary-sm" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center bg-primary text-on-primary border border-primary rounded px-gutter-md py-gutter-xs font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">خواندن</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Browse by Category -->
+    <section class="flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">مرور بر اساس دسته</h2>
+
+      <ul class="bg-surface-container border border-outline rounded-md divide-y divide-outline">
+        <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md hover:bg-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface min-w-0"><bdi dir="ltr">Discipleship</bdi></span>
+          <a href="../03-search-results-fa/SearchResultsFa.html" class="shrink-0 font-label text-label-sm text-on-surface-variant underline hover:text-on-surface"><span data-design-text-token="label-sm">دیدن کتاب‌ها</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md hover:bg-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface min-w-0"><bdi dir="ltr">Biblical Theology</bdi></span>
+          <a href="../03-search-results-fa/SearchResultsFa.html" class="shrink-0 font-label text-label-sm text-on-surface-variant underline hover:text-on-surface"><span data-design-text-token="label-sm">دیدن کتاب‌ها</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md hover:bg-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface min-w-0"><bdi dir="ltr">Systematic Theology and Church History</bdi></span>
+          <a href="../03-search-results-fa/SearchResultsFa.html" class="shrink-0 font-label text-label-sm text-on-surface-variant underline hover:text-on-surface"><span data-design-text-token="label-sm">دیدن کتاب‌ها</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md hover:bg-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface min-w-0"><bdi dir="ltr">Mission &amp; Religions</bdi></span>
+          <a href="../03-search-results-fa/SearchResultsFa.html" class="shrink-0 font-label text-label-sm text-on-surface-variant underline hover:text-on-surface"><span data-design-text-token="label-sm">دیدن کتاب‌ها</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md hover:bg-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface min-w-0"><bdi dir="ltr">Counseling &amp; Pastoral Care</bdi></span>
+          <a href="../03-search-results-fa/SearchResultsFa.html" class="shrink-0 font-label text-label-sm text-on-surface-variant underline hover:text-on-surface"><span data-design-text-token="label-sm">دیدن کتاب‌ها</span></a>
+        </li>
+        <li class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md hover:bg-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface min-w-0"><bdi dir="ltr">Leadership &amp; Management</bdi></span>
+          <a href="../03-search-results-fa/SearchResultsFa.html" class="shrink-0 font-label text-label-sm text-on-surface-variant underline hover:text-on-surface"><span data-design-text-token="label-sm">دیدن کتاب‌ها</span></a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+
+
+</body></html>

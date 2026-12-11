@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>علم اللاهوت النظامي — کتابخانه کوئست آکادمی</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003889',
+        'on-primary': '#FFFFFF',
+        'surface': '#F5F7FB',
+        'on-surface': '#17263E',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#17263E',
+        'on-surface-variant': '#475569',
+        'surface-muted': '#EDF1F7',
+        'on-surface-muted': '#17263E',
+        'outline': '#DCE3EE',
+        'outline-strong': '#64748B',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Noto Naskh Arabic"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'arabic': ['"Noto Naskh Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'arabic-headline': ['28px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-title': ['22px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-lg': ['18px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-md': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-sm': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-label': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Header -->
+  <header class="w-full bg-surface-container border-b border-outline">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+      <nav aria-label="ناوبری اصلی" class="flex items-center gap-gutter-lg h-full">
+        <a href="../02-search-fa/SearchFa.html" aria-current="page" class="h-full inline-flex items-center font-label text-label-lg text-primary font-semibold border-b-2 border-primary">
+          <span data-design-text-token="label-lg">کتابخانه</span>
+        </a>
+        <a href="../02-search-fa/SearchFa.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-variant hover:text-on-surface border-b-2 border-transparent">
+          <span data-design-text-token="label-lg">جستجو</span>
+        </a>
+        <a href="../07-favorites-fa/FavoritesFa.html" class="h-full inline-flex items-center font-label text-label-lg text-on-surface-variant hover:text-on-surface border-b-2 border-transparent">
+          <span data-design-text-token="label-lg">علاقه‌مندی‌ها</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+          <a href="BookDetailFa.html" aria-current="true" class="text-on-surface font-semibold px-gutter-xs py-gutter-xs">
+            <span data-design-text-token="label-sm">فارسی</span>
+          </a>
+          <span aria-hidden="true">|</span>
+          <a href="../10-search-ar/SearchAr.html" class="text-on-surface-variant hover:text-on-surface px-gutter-xs py-gutter-xs font-arabic">
+            <span data-design-text-token="arabic-sm">العربية</span>
+          </a>
+        </div>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">سارا رضایی</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-lg py-section">
+    <section class="max-w-3xl bg-surface-container border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm border-b border-outline pb-gutter-lg">
+        <h1 class="font-arabic text-arabic-headline text-on-surface">
+          <bdi data-design-text-token="arabic-headline">علم اللاهوت النظامي</bdi>
+        </h1>
+        <p data-design-text-token="body-lg" class="font-arabic text-arabic-lg text-on-surface-variant">
+          <bdi>جيمس انس</bdi>
+        </p>
+      </div>
+
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">زبان</dt>
+          <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">عربی</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">سال انتشار</dt>
+          <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">۱۹۹۰</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">دسته</dt>
+          <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><bdi dir="ltr">Systematic Theology and Church History</bdi></dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">ناشر</dt>
+          <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">—</dd>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">کتابخانه</dt>
+          <dd data-design-text-token="body-md" class="font-arabic text-arabic-md text-on-surface"><bdi>مكتبة الراعي</bdi></dd>
+        </div>
+      </dl>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">کار من با این کتاب</h2>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">یادداشت‌ها: ۲</span>
+          <a href="../06-reading-fa/ReadingFa.html" class="font-label text-label-sm text-on-surface-variant underline hover:text-on-surface"><span data-design-text-token="label-sm">دیدن در صفحهٔ خواندن</span></a>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">نقد: هنوز ننوشته‌ای</span>
+          <a href="../06-reading-fa/ReadingFa.html" class="font-label text-label-sm text-on-surface-variant underline hover:text-on-surface"><span data-design-text-token="label-sm">نوشتن نقد</span></a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-md border-t border-outline">
+        <a href="../06-reading-fa/ReadingFa.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary border border-primary rounded px-gutter-lg py-gutter-sm font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">خواندن</span>
+        </a>
+
+        <button id="fav-toggle-btn" type="button" onclick="toggleFavorite()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" aria-pressed="false" class="inline-flex items-center justify-center bg-surface-container text-on-surface border border-outline-strong rounded px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">افزودن به علاقه‌مندی‌ها</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleFavorite() {
+      var btn = document.getElementById('fav-toggle-btn');
+      var span = btn.querySelector('span');
+      var saved = btn.getAttribute('aria-pressed') === 'true';
+      if (saved) {
+        if (!confirm('مطمئنی می‌خواهی این کتاب را از علاقه‌مندی‌ها حذف کنی؟')) return;
+        btn.setAttribute('aria-pressed', 'false');
+        span.textContent = 'افزودن به علاقه‌مندی‌ها';
+      } else {
+        btn.setAttribute('aria-pressed', 'true');
+        span.textContent = 'حذف از علاقه‌مندی‌ها';
+      }
+    }
+  </script>
+
+
+</body></html>

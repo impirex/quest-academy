@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quest Academy Library: week 2 screens for review</title>
+<style>
+  @page { size: A4 landscape; margin: 12mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #17263E; font-size: 11pt; line-height: 1.45; }
+  section { page-break-after: always; break-after: page; display: flex; flex-direction: column; height: 184mm; }
+  section:last-child { page-break-after: auto; break-after: auto; }
+  h1 { font-size: 26pt; line-height: 1.1; margin: 0 0 6mm; letter-spacing: -0.01em; }
+  h2 { font-size: 16pt; margin: 0 0 2mm; }
+  p { margin: 0 0 3mm; max-width: 200mm; }
+  .meta { color: #475569; margin-bottom: 10mm; }
+  .shot { flex: 1; min-height: 0; display: flex; align-items: flex-start; justify-content: center; margin-top: 3mm; background: #F5F7FB; }
+  .shot img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  table { border-collapse: collapse; width: 100%; max-width: 240mm; margin-top: 4mm; }
+  td { padding: 2.2mm 3mm; vertical-align: top; border-bottom: 1px solid #DCE3EE; }
+  td:first-child { width: 34mm; font-weight: 600; }
+  ol { margin: 0 0 4mm; padding-inline-start: 6mm; max-width: 230mm; }
+  li { margin-bottom: 2.5mm; }
+  .note { color: #475569; font-size: 10pt; margin-top: auto; }
+</style>
+</head>
+<body>
+
+<section>
+  <h1>Quest Academy Library<br>Week 2 screens, first design</h1>
+  <p class="meta">Imperial Tech · 8 December 2026 · for review by Thursday 10 December</p>
+  <p>These are the six screens we are building this week: signing in, searching, search results, the librarian's suggestions and the book page. We are sharing them now, before they are finished, so that any change you ask for is made here once and carried into the screens that follow (reading, favourites, notes and the staff category review).</p>
+  <p>The colours follow Quest Academy Learn: the blue is the same brand blue used on the Moodle site, so the library feels like part of Learn rather than a separate website.</p>
+  <p>Building has already started from this design. If we hear nothing by Thursday 10 December, we will continue as shown.</p>
+  <p class="note">Student names, book lists and notes in these screens are sample data.</p>
+</section>
+
+<section>
+  <h2>1. Sign in (Persian)</h2>
+  <p>Students sign in with the same username and password they use for Quest Academy Learn. Students who open the library from the Moodle menu go straight in and never see this page. Library staff have their own sign-in link at the bottom.</p>
+  <div class="shot"><img src="shots/1-login-fa.png" alt="Sign in, Persian"></div>
+</section>
+
+<section>
+  <h2>2. Sign in (Arabic)</h2>
+  <p>Every screen is available in Persian and Arabic. Persian is the default; a student whose Moodle language is Arabic starts in Arabic, and anyone can switch at the top of the screen. Book titles and author names always stay in their original script.</p>
+  <div class="shot"><img src="shots/2-login-ar.png" alt="Sign in, Arabic"></div>
+</section>
+
+<section>
+  <h2>3. Search</h2>
+  <p>There is one search box. A student can type a title or an author, or ask the librarian a question in their own words. Below it are the books they opened last and the six library categories to browse.</p>
+  <div class="shot"><img src="shots/3-search-fa.png" alt="Search"></div>
+</section>
+
+<section>
+  <h2>4. Search results</h2>
+  <p>A title or author search lists matching books, with filters for language and category. Each row opens the book page or goes straight to reading.</p>
+  <div class="shot"><img src="shots/4-results-fa.png" alt="Search results"></div>
+</section>
+
+<section>
+  <h2>5. The librarian</h2>
+  <p>When the student asks a question, here “Which books should I read to start systematic theology?”, the librarian answers the way a librarian at the desk would: a short list of books from this library, each with one line on why. It does not write an answer to the theological question itself.</p>
+  <div class="shot"><img src="shots/5-librarian-fa.png" alt="Librarian suggestions"></div>
+</section>
+
+<section>
+  <h2>6. Book page</h2>
+  <p>The book's details, the library it comes from, and the student's own notes and review for it. From here the student starts reading or adds the book to their favourites; removing a favourite always asks for confirmation first.</p>
+  <div class="shot"><img src="shots/6-book-fa.png" alt="Book page"></div>
+</section>
+
+<section>
+  <h2>Questions for you</h2>
+  <ol>
+    <li><strong>Matt:</strong> Are you happy for us to continue with this look: colours, type and layout?</li>
+    <li><strong>Tomas:</strong> Are the six categories and the library names right, and is anything missing from the book page that students will need?</li>
+    <li><strong>Peter:</strong> Is it right that the librarian only suggests books and never answers the question itself? Questions about a book's content will be answered on the reading screen, from that book alone.</li>
+    <li><strong>Mehrdad:</strong> Is the Persian wording natural for our students? Please mark any word you would change.</li>
+    <li><strong>Manal:</strong> The same for the Arabic version on page 3.</li>
+    <li><strong>Andrew and Mina:</strong> Moodle already offers Persian and Arabic. Do most students set their language there? If a student's Moodle language is Arabic, the library will open in Arabic for them. And where in the Moodle menu should the library link sit?</li>
+  </ol>
+  <p>Comments can go straight in a reply to the email, or as notes on this PDF.</p>
+</section>
+
+</body>
+</html>

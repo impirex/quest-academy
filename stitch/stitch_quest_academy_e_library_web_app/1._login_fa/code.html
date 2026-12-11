@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود به کتابخانه — Quest Academy Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003889',
+        'on-primary': '#FFFFFF',
+        'surface': '#F5F7FB',
+        'on-surface': '#17263E',
+        'surface-container': '#FFFFFF',
+        'on-surface-container': '#17263E',
+        'on-surface-variant': '#475569',
+        'surface-muted': '#EDF1F7',
+        'on-surface-muted': '#17263E',
+        'outline': '#DCE3EE',
+        'outline-strong': '#64748B',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Noto Naskh Arabic"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'arabic': ['"Noto Naskh Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'arabic-headline': ['28px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-title': ['22px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-lg': ['18px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-md': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-sm': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-label': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top bar with language switch -->
+  <header class="w-full bg-surface-container border-b border-outline">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">کتابخانه کوئست آکادمی</span>
+      </div>
+      <nav aria-label="انتخاب زبان" class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+        <a href="LoginFa.html" aria-current="true" class="text-on-surface font-semibold px-gutter-xs py-gutter-xs">
+          <span data-design-text-token="label-sm">فارسی</span>
+        </a>
+        <span aria-hidden="true">|</span>
+        <a href="../09-login-ar/LoginAr.html" class="text-on-surface-variant hover:text-on-surface px-gutter-xs py-gutter-xs font-arabic">
+          <span data-design-text-token="arabic-sm">العربية</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Centered single login panel -->
+  <main class="flex-1 flex items-center justify-center px-gutter-lg py-section">
+    <section class="w-full max-w-md bg-surface-container border border-outline rounded-md p-gutter-xl">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">ورود به کتابخانه</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            همان نام کاربری و رمز <bdi dir="ltr">Quest Academy Learn</bdi>
+          </p>
+        </div>
+
+        <form action="../02-search-fa/SearchFa.html" method="get" class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">نام کاربری</span>
+            <input type="text" name="username" autocomplete="username" required class="w-full bg-surface-container text-on-surface border border-outline-strong rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">رمز عبور</span>
+            <input type="password" name="password" autocomplete="current-password" required class="w-full bg-surface-container text-on-surface border border-outline-strong rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center bg-primary text-on-primary border border-primary rounded px-gutter-md py-gutter-sm font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">ورود</span>
+          </button>
+        </form>
+
+        <div class="pt-gutter-md border-t border-outline">
+          <a href="../08-staff-review-fa/StaffReviewFa.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">
+            <span data-design-text-token="label-sm">ورود کارکنان کتابخانه</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+</body></html>
