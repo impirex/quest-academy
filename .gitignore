@@ -1,5 +1,6 @@
-FTP-Moodel.env
+moodle/FTP-Moodel.env
 moodle/local/questlibrary/config.php
-quest-book-text/
-quest-books-text-*.zip
+data/book-text/
+data/book-text-zips/
 library/
+.DS_Store

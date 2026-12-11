@@ -37,9 +37,9 @@
 | صف پردازش قابل ادامه، لاگ خطا، هشدار ایمیلی | ImpireX | ⬜ |
 | اجرای کامل pipeline روی ۵۰ کتاب آزمایشی (حدود ۱۴ دسامبر) | ImpireX | ✅ |
 | اندازه‌گیری زمان و هزینه‌ی هر کتاب برای تخمین ۱۲۰۰ کتاب | ImpireX | ✅ |
-| **ساختار دسته‌بندی کتاب‌ها (taxonomy) تا ۱۱ دسامبر** | QUEST (Tomas / تیم آکادمیک) | ✅ شش دسته در [`QUEST-book-categories.md`](QUEST-book-categories.md) |
-| فهرست فایل‌های دو کتابخانهٔ توماس در [`QUEST-books.csv`](QUEST-books.csv) | ImpireX | ✅ ۵۹۱۳۰ ردیف؛ صف پوشه‌ها خالی است |
-| دسته‌بندی کتاب‌ها با عامل‌های خود Imperial Tech در همان شش دسته (قول Farzin به Tomas) | Farzin | 🔄 نمونهٔ ۳۰۰ عنوان در [`QUEST-books-categoriesed.csv`](QUEST-books-categoriesed.csv): ۱۲۸ دسته گرفتند، ۱۷۲ خالی ماندند. بقیه بعد از تأیید Farzin |
+| **ساختار دسته‌بندی کتاب‌ها (taxonomy) تا ۱۱ دسامبر** | QUEST (Tomas / تیم آکادمیک) | ✅ شش دسته در [`QUEST-book-categories.md`](../../data/books/QUEST-book-categories.md) |
+| فهرست فایل‌های دو کتابخانهٔ توماس در [`QUEST-books.csv`](../../data/books/QUEST-books.csv) | ImpireX | ✅ ۵۹۱۳۰ ردیف؛ صف پوشه‌ها خالی است |
+| دسته‌بندی کتاب‌ها با عامل‌های خود Imperial Tech در همان شش دسته (قول Farzin به Tomas) | Farzin | 🔄 نمونهٔ ۳۰۰ عنوان در [`QUEST-books-categoriesed.csv`](../../data/books/QUEST-books-categoriesed.csv): ۱۲۸ دسته گرفتند، ۱۷۲ خالی ماندند. بقیه بعد از تأیید Farzin |
 | **پیش‌نویس گزارش پیشرفت برای Matt** (یادآوری ۱۴ دسامبر ساعت ۱۰) | Quest → Farzin | ⬜ |
 
 ---

@@ -1,6 +1,6 @@
 # QUEST Library — کارهای ساخت هفتهٔ ۲ (۱۰ تا ۱۴ دسامبر ۲۰۲۶)
 
-کد برنامه: [`library/`](library/) · مخزن: [farzintarat/quest-library](https://github.com/farzintarat/quest-library) · آدرس: `https://quest-library.impirex.com`
+کد برنامه: [`library/`](../../library/) · مخزن: [farzintarat/quest-library](https://github.com/farzintarat/quest-library) · آدرس: `https://quest-library.impirex.com`
 
 وضعیت: `[x]` انجام شد · `[ ]` مانده. هر تسک وقتی تیک می‌خورد که ساخته و تست شده باشد.
 
@@ -13,11 +13,11 @@
 | ۱ و ۴: دیتابیس و جستجو | Agent1 (Claude Code، Sonnet) | انجام شد و بازبینی شد |
 | ۲: ورود و session | Agent2 (Claude Code، Opus) | انجام شد، بازبینی امنیتی شد و ایرادها رفع شد |
 | ۳ و ۵: زبان‌ها، ظاهر و صفحه‌ها | Agent3 (Claude Code، Sonnet) | انجام شد، در مرورگر بررسی شد |
-| ۰: اتصال Plesk و دیتابیس سرور | Farzin | مانده |
-| ۶: pipeline کتاب‌ها | — | شروع نشده |
+| ۰: اتصال Plesk و دیتابیس سرور | Farzin | سایت و PostgreSQL روی سرور راه افتاد (۱۱ دسامبر)؛ اتصال Git مانده |
+| ۶: pipeline کتاب‌ها | ImpireX | صف، ثبت خطا و هشدار SendGrid پیاده و محلی تست شدند؛ استقرار و زمان‌بندی مانده |
 | ۱۱ دسامبر: ورود محلی و قلم | — | ورود آزمایشی روی localhost؛ فارسی و عربی هر دو Vazirmatn |
 
-جزئیات کارگرها: [`library/docs/agents/BOARD.md`](library/docs/agents/BOARD.md)
+جزئیات کارگرها: [`library/docs/agents/BOARD.md`](../../library/docs/agents/BOARD.md)
 
 ---
 
@@ -26,17 +26,17 @@
 - [x] پروژهٔ Next.js در `library/` با `app.js` برای Plesk
 - [x] مخزن خصوصی GitHub و اولین push
 - [x] بستن ایندکس گوگل (`X-Robots-Tag` و `robots.txt`)
-- [ ] اتصال Plesk به Git
-  - [ ] Deploy key فقط‌خواندنی Plesk در تنظیمات مخزن GitHub
-  - [ ] مسیر استقرار `/httpdocs` و دستور بعد از pull: `sh deploy/plesk.sh`
-  - [ ] Node.js: فایل شروع `app.js`، نسخهٔ ۲۰ یا بالاتر، `NODE_ENV=production`
-  - [ ] گواهی Let's Encrypt
-  - [ ] باز شدن `https://quest-library.impirex.com` و دیدن صفحهٔ «Quest Academy Library»
-- [ ] زیردامنهٔ تست `staging-quest-library.impirex.com` با شاخهٔ `staging`
-- [ ] PostgreSQL روی سرور Imperial Tech
-  - [ ] نصب، و دیتابیس و کاربر جدا برای کتابخانه
-  - [ ] افزونه‌های `unaccent` و `pg_trgm`
-  - [ ] رشتهٔ اتصال در تنظیمات Plesk (نه در Git)
+- [x] اتصال Plesk به شاخهٔ `main` مخزن خصوصی کتابخانه
+  - [x] Deploy key فقط‌خواندنی Plesk در تنظیمات مخزن GitHub
+  - [x] مسیر استقرار `/httpdocs`؛ در **Node.js → Redeploy**، Plesk کد را از Git می‌گیرد و سپس `sh deploy/plesk.sh` را اجرا می‌کند. استقرار `606f2b8` تأیید شد.
+  - [x] Node.js: فایل شروع `app.js`، نسخهٔ ۲۰ یا بالاتر، `NODE_ENV=production` (نسخهٔ ۲۴، حالت production)
+  - [x] گواهی Let's Encrypt (معتبر تا مارس ۲۰۲۷)
+  - [x] باز شدن `https://quest-library.impirex.com/login` بعد از استقرار Git (HTTP 200)
+- [x] دامنهٔ تست: خود `quest-library.impirex.com` دامنهٔ تست است؛ زیردامنهٔ جدای `staging-quest-library.impirex.com` لازم نیست
+- [x] PostgreSQL روی سرور Imperial Tech (نسخهٔ ۱۶، فقط localhost)
+  - [x] نصب، و دیتابیس و کاربر جدا برای کتابخانه (`quest_library`)
+  - [x] افزونه‌های `unaccent` و `pg_trgm`
+  - [x] رشتهٔ اتصال در تنظیمات Plesk (نه در Git)
 - [x] فایل `.env.example` با نام همهٔ تنظیم‌ها، بدون مقدار محرمانه (`DATABASE_URL`، `MOODLE_BASE_URL`، `QUEST_BRIDGE_KEY`، `APP_BASE_URL`، `CLIENT_IP_HEADER`)
 
 ## ۱. دیتابیس
@@ -47,21 +47,21 @@
   - [x] `library_admins`: نام کاربری، هش رمز (argon2 یا bcrypt)، اجبار تغییر رمز در اولین ورود
   - [x] `sessions` و `used_nonces` (برای توکن یک‌بارمصرف)
   - [x] `books`: عنوان، نویسنده، ناشر، سال، زبان، ISBN، کتابخانهٔ مبدأ، توضیح، مسیر فایل، حق نمایش
-  - [x] `categories` با شش دستهٔ [`QUEST-book-categories.md`](QUEST-book-categories.md)
+  - [x] `categories` با شش دستهٔ [`QUEST-book-categories.md`](../../data/books/QUEST-book-categories.md)
   - [x] `book_categories` (چند دسته برای یک کتاب، مطابق پاسخ به Manal)
 - [x] ستون‌های جستجوی نرمال‌شده و ایندکس `pg_trgm` روی عنوان، نویسنده و ناشر
 - [x] بارگذاری کتاب‌های آزمایشی روی دیتابیس محلی (۳۰۰ ردیف از CSV، با `scripts/dev-db.mjs`)
-- [ ] همان بارگذاری روی دیتابیس سرور، بعد از PostgreSQL در Plesk
-- [ ] زبان کتاب‌ها در CSV تقریباً همه خالی است؛ تشخیص زبان از روی خط عنوان، وگرنه فیلتر زبان چیزی نشان نمی‌دهد
+- [x] همان بارگذاری روی دیتابیس سرور، بعد از PostgreSQL در Plesk (۳۰۰ کتاب، بدون هشدار؛ ادمین `farzin` هم ساخته شد)
+- [x] تشخیص زبان از روی عنوان هنگام ورود CSV، فقط برای زبان‌های خالی؛ زبان ثبت‌شده حفظ می‌شود و موارد مبهم خالی می‌مانند. روی CSV فعلی ۱۹٬۳۰۴ عنوان قابل‌ورود برچسب اولیه گرفتند؛ فیلتر روی دیتابیس آزمایشی تست شد. داده‌های سرور هنوز با این تغییر به‌روز نشده‌اند.
 
 ## ۲. ورود
 
-- [ ] **سمت Moodle (فایل‌های ما روی FTP)**
-  - [x] افزودن `lang` به پاسخ `profile.php` و `validate.php` در `moodle/local/questlibrary/lib.php` (فقط نسخهٔ محلی)
-  - [ ] آپلود `lib.php` جدید با FTP روی Moodle
-  - [ ] تنظیم `library_url` در `config.php` به `https://quest-library.impirex.com/auth/moodle` (باید با `/auth/moodle` تمام شود)
-  - [ ] افزودن IP سرور کتابخانه به `allowed_ips`
-  - [ ] بررسی اینکه چرا `launch.php` برای کاربر واردنشده 403 می‌دهد و نه برگشت به صفحهٔ ورود Moodle
+- [x] **سمت Moodle (فایل‌های پل روی FTPS؛ تست واقعی ورود هنوز مانده)**
+  - [x] افزودن `lang` به پاسخ `profile.php` و `validate.php` در `moodle/local/questlibrary/lib.php`
+  - [x] آپلود `lib.php` جدید با FTPS روی Moodle و تأیید فایل روی سرور
+  - [x] تنظیم `library_url` در `config.php` به `https://quest-library.impirex.com/auth/moodle`
+  - [x] افزودن IP سرور کتابخانه (`109.228.51.248`) به `allowed_ips`
+  - [x] علت 403 در `launch.php` مشخص شد: Cloudflare پیش از Moodle پاسخ `cf-mitigated: challenge` می‌دهد. همین پاسخ برای `profile.php` و `validate.php` از سرور کتابخانه تأیید شد؛ ورود سرتاسری تا رفع این مانع تأیید نشده است.
 - [x] **ورود با یک کلیک** (`/auth/moodle?token=…`)
   - [x] بررسی امضای HMAC-SHA256 با کلید مشترک
   - [x] رد توکن منقضی، یا با `exp` بیش از ۱۲۰ ثانیه جلوتر
@@ -74,8 +74,8 @@
 - [x] **ورود ادمین کتابخانه** با حساب محلی و لینک جدا
 - [x] کوکی session: `httpOnly`، `Secure`، `SameSite=Lax`، عمر ۸ ساعت
 - [x] بستن همهٔ صفحه‌ها بدون ورود، و صفحه‌های ادمین برای غیرادمین
-- [ ] تنظیم سه متغیر `MOODLE_BASE_URL`، `QUEST_BRIDGE_KEY`، `APP_BASE_URL` در Plesk
-- [ ] بررسی اینکه IP واقعی بازدیدکننده در Plesk به Node می‌رسد (برای محدودیت تلاش)
+- [x] تنظیم سه متغیر `MOODLE_BASE_URL`، `QUEST_BRIDGE_KEY`، `APP_BASE_URL` در Plesk (به‌علاوهٔ `CLIENT_IP_HEADER`)
+- [x] بررسی اینکه IP واقعی بازدیدکننده در Plesk به Node می‌رسد (برای محدودیت تلاش؛ nginx مقدار `X-Real-IP` را بازنویسی می‌کند)
 
 ## ۳. زبان و ظاهر
 
@@ -117,9 +117,11 @@
 
 ## ۶. pipeline کتاب‌ها
 
-- [ ] صف پردازش قابل ادامه بعد از توقف
-- [ ] لاگ خطا برای هر کتاب و امکان پردازش دوبارهٔ کتاب‌های ناموفق
-- [ ] هشدار ایمیلی وقتی صف متوقف می‌شود
+- [x] صف ورود فهرست کتاب‌ها به PostgreSQL، قابل ادامه بعد از توقف؛ بدون اجرای دوبارهٔ OCR
+- [x] ثبت خطا و تلاش هر کتاب، با امکان اجرای دوبارهٔ کتاب‌های ناموفق
+- [x] ناظر مستقل صف و هشدار ایمیلی SendGrid؛ کلید خالی یا ناموجود یعنی بدون ارسال. ارسال آزمایشی با پاسخ شبیه‌سازی‌شده بررسی شد.
+
+راهنمای اجرا: [`library/docs/book-queue.md`](../../library/docs/book-queue.md). صف هنوز روی سرور زمان‌بندی نشده است.
 
 ## ۷. تست
 
