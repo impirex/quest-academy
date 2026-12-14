@@ -38,7 +38,8 @@ Most of this is on the server and belongs to Farzin. The agent prepares the file
 - [ ] **A7 [FARZIN] Run the language update script on the server database** (after A6).
 - [x] **A8 [FARZIN] Confirm categorisation continues.** In `data/books/QUEST-books-categoriesed.csv`, 172 of 300 sample titles stayed empty. Farzin must say yes before more is run.
   - Approved by Farzin on 14 December 2026: continue categorising the 172 empty titles (task A9 may start).
-- [ ] **A9 [AGENT] After Farzin confirms A8:** categorise the remaining 172 samples in the same six categories from `data/books/QUEST-book-categories.md`. Use the same method as the first 128. Report how many were categorised and how many still stay empty, and why.
+- [x] **A9 [AGENT] After Farzin confirms A8:** categorise the remaining 172 samples in the same six categories from `data/books/QUEST-book-categories.md`. Use the same method as the first 128. Report how many were categorised and how many still stay empty, and why.
+  - Classified 89 titles (98 rows), leaving 83 unclassified with reasons in data/books/QUEST-books-A9-decisions.csv. Both catalogue CSVs retain all 59,130 rows in order with only empty category cells filled (PR #1, a0dba48). Verified CSV diff and npm test (210/210 on quest-library PR #1, 41fbc78).
 - [ ] **A10 [FARZIN] Manual check on the live server:** admin pages open for a library admin, and a student gets "access denied".
 - [ ] **A11 [AGENT] Write a short manual checklist** for A10 (URLs, expected result for each role) in `library/docs/`, so Farzin can run it in five minutes.
 
