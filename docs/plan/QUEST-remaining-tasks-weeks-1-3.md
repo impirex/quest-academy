@@ -35,7 +35,8 @@ Most of this is on the server and belongs to Farzin. The agent prepares the file
 - [ ] **A5 [WAIT → FARZIN] SendGrid settings.** Andrew provides the SendGrid API key (Mail Send permission only) and a verified sender address. Farzin sets `SENDGRID_API_KEY`, `SENDGRID_FROM_EMAIL` and `BOOK_QUEUE_ALERT_TO` in Plesk. Empty means no email is sent.
 - [ ] **A6 [AGENT] Language-from-title update script for the server.** Language detection from the title was done on import, but the server data does not have it yet. Write a safe, re-runnable script (it only fills empty `language`, never overwrites a recorded value, and prints counts) and document the command. Test it on the local database.
 - [ ] **A7 [FARZIN] Run the language update script on the server database** (after A6).
-- [ ] **A8 [FARZIN] Confirm categorisation continues.** In `data/books/QUEST-books-categoriesed.csv`, 172 of 300 sample titles stayed empty. Farzin must say yes before more is run.
+- [x] **A8 [FARZIN] Confirm categorisation continues.** In `data/books/QUEST-books-categoriesed.csv`, 172 of 300 sample titles stayed empty. Farzin must say yes before more is run.
+  - Approved by Farzin on 14 December 2026: continue categorising the 172 empty titles (task A9 may start).
 - [ ] **A9 [AGENT] After Farzin confirms A8:** categorise the remaining 172 samples in the same six categories from `data/books/QUEST-book-categories.md`. Use the same method as the first 128. Report how many were categorised and how many still stay empty, and why.
 - [ ] **A10 [FARZIN] Manual check on the live server:** admin pages open for a library admin, and a student gets "access denied".
 - [ ] **A11 [AGENT] Write a short manual checklist** for A10 (URLs, expected result for each role) in `library/docs/`, so Farzin can run it in five minutes.
@@ -113,7 +114,8 @@ All **[FARZIN]**. The agent may draft text on request, but does not tick.
 - [ ] **F1** Draft progress report for Matt (was due 14 December, 10:00). See [`QUEST-progress-14-Dec-2026.md`](QUEST-progress-14-Dec-2026.md).
 - [ ] **F2** Accreditation preparation meeting, **16 December, 16:00 CET** (15:00 London). Have answers ready for the library team's 10 questions.
 - [ ] **F3** Send the progress report to Matt before the board meeting on 18 December.
-- [ ] **F4 Decide the smart section:** "concept-based, with summarisation" (the plan) or "RAG with bge-m3 and Qdrant, without summarisation" (the 4 December decision). This affects the written confirmation on 18 December and task D1.
+- [x] **F4 Decide the smart section:** "concept-based, with summarisation" (the plan) or "RAG with bge-m3 and Qdrant, without summarisation" (the 4 December decision). This affects the written confirmation on 18 December and task D1.
+  - **Decision (14 December 2026): concept-based, with summarisation** (the approach in the proposal sent to QUEST). Keep only a hierarchical summary (book, chapter, section), topics, keywords and key claims; do not store the original text for the smart section. No RAG over the full text, no bge-m3 or Qdrant for now. Task D1 is built on this. Peter or management must still confirm it in writing by 18 December (G3); if they refuse, books without permission stay in the catalogue only and do not enter the smart section.
 - [ ] **F5** Correct the line "Hosting: QUEST's own server" in [`Farzin-plan-1Dec-31Mar-2027.md`](Farzin-plan-1Dec-31Mar-2027.md) (it is on the Imperial Tech server).
 - [ ] **F6** If the final accreditation checklist is bigger than the 8 working days of phase 1: a management decision before 15 December (more capacity in January, start the portal in late December, or a smaller first batch).
 
@@ -124,6 +126,7 @@ All **[FARZIN]**. The agent may draft text on request, but does not tick.
 All **[WAIT]**. Farzin ticks each when the answer arrives.
 
 - [ ] **G1** 15 Dec, Peter / Matt: final accreditation checklist (phase 1 scope closes from it)
+  - Due 15 December. Not received yet. Remind Peter and Matt on 15 December; when it arrives, check its size against the 8 working days of phase 1 (F6).
 - [ ] **G2** 18 Dec, QUEST: copyright list for the first batch of books
 - [ ] **G3** 18 Dec, Peter / management: written confirmation of the smart-section approach
 - [ ] **G4** 18 Dec, academic team: roles list, who manages which form
