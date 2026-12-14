@@ -26,8 +26,8 @@ Built from: [`QUEST-week3-build-tasks.md`](QUEST-week3-build-tasks.md), [`QUEST-
 
 Most of this is on the server and belongs to Farzin. The agent prepares the files, docs and checks.
 
-- [ ] **A1 [AGENT] Check the migration file `0004_book_processing.sql`** and the migration runner. Confirm it runs cleanly on an empty database and on a database that already has migrations 0001–0003. Write the exact command Farzin must run on the server, in `library/docs/book-queue.md`.
-  - Blocked (14 December): GitHub main has migrations 0001–0003. The local migration and queue module directories are empty, while scripts/book-queue.mjs and docs/book-queue.md remain. Recover the original files or confirm reconstruction before testing 0004.
+- [x] **A1 [AGENT] Check the migration file `0004_book_processing.sql`** and the migration runner. Confirm it runs cleanly on an empty database and on a database that already has migrations 0001–0003. Write the exact command Farzin must run on the server, in `library/docs/book-queue.md`.
+  - Recovered the existing queue branch and documented the runner in library/docs/book-queue.md. Migration tests in tests/db/migrate.test.ts verified 0004 on empty and 0001–0003 databases, including both queue tables and a no-op rerun. Local npm test: 224 passed (temporary Vitest script, production environment); browser tests: 3 passed. Quest-library PR #2, b4da714.
 - [ ] **A2 [FARZIN] Run `0004_book_processing.sql` on the server database** (PostgreSQL 16, `quest_library`). Why: the book queue tables (`book_processing_jobs`, `book_processing_errors`) do not exist on the server yet, so the queue cannot run there.
 - [ ] **A3 [FARZIN] Schedule the queue in Plesk (Scheduled Tasks).**
   - [ ] `node scripts/book-queue.mjs work 500`. This is the worker: each run takes up to 500 books from the queue and processes them one by one. Choose an interval longer than one run takes (for example hourly or nightly), so two workers never overlap.
