@@ -1,152 +1,152 @@
-# QUEST Library — کارهای ساخت هفتهٔ ۲ (۱۰ تا ۱۴ دسامبر ۲۰۲۶)
+# QUEST Library — week 2 build tasks (10–14 December 2026)
 
-کد برنامه: [`library/`](../../library/) · مخزن: [farzintarat/quest-library](https://github.com/farzintarat/quest-library) · آدرس: `https://quest-library.impirex.com`
+Code: [`library/`](../../library/) · Repository: [farzintarat/quest-library](https://github.com/farzintarat/quest-library) · URL: `https://quest-library.impirex.com`
 
-وضعیت: `[x]` انجام شد · `[ ]` مانده. هر تسک وقتی تیک می‌خورد که ساخته و تست شده باشد.
+Status: `[x]` done · `[ ]` still open. A task is ticked only when it is built and tested.
 
-ترتیب اولویت اگر وقت کم آمد: **۱ → ۲ → ۳ → ۴ → ۶**. تسک‌های ۵، ۷ و ۸ می‌توانند به هفتهٔ ۳ بروند.
+Priority if time runs short: **1 → 2 → 3 → 4 → 6**. Tasks 5, 7 and 8 can move to week 3.
 
-## پیشرفت
+## Progress
 
-| کار | مسئول | وضعیت |
+| Work | Owner | Status |
 |---|---|---|
-| ۱ و ۴: دیتابیس و جستجو | Agent1 (Claude Code، Sonnet) | انجام شد و بازبینی شد |
-| ۲: ورود و session | Agent2 (Claude Code، Opus) | انجام شد، بازبینی امنیتی شد و ایرادها رفع شد |
-| ۳ و ۵: زبان‌ها، ظاهر و صفحه‌ها | Agent3 (Claude Code، Sonnet) | انجام شد، در مرورگر بررسی شد |
-| ۰: اتصال Plesk و دیتابیس سرور | Farzin | سایت و PostgreSQL روی سرور راه افتاد (۱۱ دسامبر)؛ اتصال Git مانده |
-| ۶: pipeline کتاب‌ها | ImpireX | صف، ثبت خطا و هشدار SendGrid پیاده و محلی تست شدند؛ استقرار و زمان‌بندی مانده |
-| ۱۱ دسامبر: ورود محلی و قلم | — | ورود آزمایشی روی localhost؛ فارسی و عربی هر دو Vazirmatn |
+| 1 and 4: database and search | Agent1 (Claude Code, Sonnet) | Done and reviewed |
+| 2: login and session | Agent2 (Claude Code, Opus) | Done, security-reviewed, and the issues fixed |
+| 3 and 5: languages, appearance and pages | Agent3 (Claude Code, Sonnet) | Done and checked in the browser |
+| 0: Plesk connection and the server database | Farzin | The site and PostgreSQL are running on the server (11 December); the Git connection is still open |
+| 6: book pipeline | ImpireX | Queue, error log and SendGrid alert are implemented and tested locally; deployment and scheduling remain |
+| 11 December: local login and fonts | — | Trial login on localhost; Persian and Arabic both use Vazirmatn |
 
-جزئیات کارگرها: [`library/docs/agents/BOARD.md`](../../library/docs/agents/BOARD.md)
+Worker details: [`library/docs/agents/BOARD.md`](../../library/docs/agents/BOARD.md)
 
 ---
 
-## ۰. پایه و استقرار
+## 0. Foundation and deployment
 
-- [x] پروژهٔ Next.js در `library/` با `app.js` برای Plesk
-- [x] مخزن خصوصی GitHub و اولین push
-- [x] بستن ایندکس گوگل (`X-Robots-Tag` و `robots.txt`)
-- [x] اتصال Plesk به شاخهٔ `main` مخزن خصوصی کتابخانه
-  - [x] Deploy key فقط‌خواندنی Plesk در تنظیمات مخزن GitHub
-  - [x] مسیر استقرار `/httpdocs`؛ در **Node.js → Redeploy**، Plesk کد را از Git می‌گیرد و سپس `sh deploy/plesk.sh` را اجرا می‌کند. استقرار `606f2b8` تأیید شد.
-  - [x] Node.js: فایل شروع `app.js`، نسخهٔ ۲۰ یا بالاتر، `NODE_ENV=production` (نسخهٔ ۲۴، حالت production)
-  - [x] گواهی Let's Encrypt (معتبر تا مارس ۲۰۲۷)
-  - [x] باز شدن `https://quest-library.impirex.com/login` بعد از استقرار Git (HTTP 200)
-- [x] دامنهٔ تست: خود `quest-library.impirex.com` دامنهٔ تست است؛ زیردامنهٔ جدای `staging-quest-library.impirex.com` لازم نیست
-- [x] PostgreSQL روی سرور Imperial Tech (نسخهٔ ۱۶، فقط localhost)
-  - [x] نصب، و دیتابیس و کاربر جدا برای کتابخانه (`quest_library`)
-  - [x] افزونه‌های `unaccent` و `pg_trgm`
-  - [x] رشتهٔ اتصال در تنظیمات Plesk (نه در Git)
-- [x] فایل `.env.example` با نام همهٔ تنظیم‌ها، بدون مقدار محرمانه (`DATABASE_URL`، `MOODLE_BASE_URL`، `QUEST_BRIDGE_KEY`، `APP_BASE_URL`، `CLIENT_IP_HEADER`)
+- [x] Next.js project in `library/` with `app.js` for Plesk
+- [x] Private GitHub repository and the first push
+- [x] Block Google indexing (`X-Robots-Tag` and `robots.txt`)
+- [x] Connect Plesk to the `main` branch of the private library repository
+  - [x] Read-only Plesk deploy key in the GitHub repository settings
+  - [x] Deploy path `/httpdocs`; under **Node.js → Redeploy**, Plesk pulls the code from Git and then runs `sh deploy/plesk.sh`. Deploy `606f2b8` was confirmed.
+  - [x] Node.js: startup file `app.js`, version 20 or newer, `NODE_ENV=production` (version 24, production mode)
+  - [x] Let's Encrypt certificate (valid until March 2027)
+  - [x] `https://quest-library.impirex.com/login` opens after the Git deploy (HTTP 200)
+- [x] Test domain: `quest-library.impirex.com` itself is the test domain; a separate `staging-quest-library.impirex.com` subdomain is not needed
+- [x] PostgreSQL on the Imperial Tech server (version 16, localhost only)
+  - [x] Installed, with a separate database and user for the library (`quest_library`)
+  - [x] Extensions `unaccent` and `pg_trgm`
+  - [x] Connection string in the Plesk settings (not in Git)
+- [x] `.env.example` lists every setting name, with no secret values (`DATABASE_URL`, `MOODLE_BASE_URL`, `QUEST_BRIDGE_KEY`, `APP_BASE_URL`, `CLIENT_IP_HEADER`)
 
-## ۱. دیتابیس
+## 1. Database
 
-- [x] انتخاب ابزار migration و اولین migration (SQL ساده با runner خودمان)
-- [x] جدول‌ها
-  - [x] `users`: شناسهٔ Moodle، نام کاربری، ایمیل، نام، زبان، تاریخ آخرین ورود
-  - [x] `library_admins`: نام کاربری، هش رمز (argon2 یا bcrypt)، اجبار تغییر رمز در اولین ورود
-  - [x] `sessions` و `used_nonces` (برای توکن یک‌بارمصرف)
-  - [x] `books`: عنوان، نویسنده، ناشر، سال، زبان، ISBN، کتابخانهٔ مبدأ، توضیح، مسیر فایل، حق نمایش
-  - [x] `categories` با شش دستهٔ [`QUEST-book-categories.md`](../../data/books/QUEST-book-categories.md)
-  - [x] `book_categories` (چند دسته برای یک کتاب، مطابق پاسخ به Manal)
-- [x] ستون‌های جستجوی نرمال‌شده و ایندکس `pg_trgm` روی عنوان، نویسنده و ناشر
-- [x] بارگذاری کتاب‌های آزمایشی روی دیتابیس محلی (۳۰۰ ردیف از CSV، با `scripts/dev-db.mjs`)
-- [x] همان بارگذاری روی دیتابیس سرور، بعد از PostgreSQL در Plesk (۳۰۰ کتاب، بدون هشدار؛ ادمین `farzin` هم ساخته شد)
-- [x] تشخیص زبان از روی عنوان هنگام ورود CSV، فقط برای زبان‌های خالی؛ زبان ثبت‌شده حفظ می‌شود و موارد مبهم خالی می‌مانند. روی CSV فعلی ۱۹٬۳۰۴ عنوان قابل‌ورود برچسب اولیه گرفتند؛ فیلتر روی دیتابیس آزمایشی تست شد. داده‌های سرور هنوز با این تغییر به‌روز نشده‌اند.
+- [x] Choose the migration tool and the first migration (plain SQL with our own runner)
+- [x] Tables
+  - [x] `users`: Moodle id, username, email, name, language, last login
+  - [x] `library_admins`: username, password hash (argon2 or bcrypt), forced password change on first login
+  - [x] `sessions` and `used_nonces` (for the one-time token)
+  - [x] `books`: title, author, publisher, year, language, ISBN, source library, description, file path, display right
+  - [x] `categories` with the six categories in [`QUEST-book-categories.md`](../../data/books/QUEST-book-categories.md)
+  - [x] `book_categories` (more than one category per book, matching the reply to Manal)
+- [x] Normalised search columns and a `pg_trgm` index on title, author and publisher
+- [x] Load the trial books into the local database (300 CSV rows, with `scripts/dev-db.mjs`)
+- [x] The same load on the server database, after PostgreSQL on Plesk (300 books, no warnings; the `farzin` admin was also created)
+- [x] Detect language from the title during CSV import, only where the language is empty; a recorded language is kept and ambiguous cases stay empty. On the current CSV, 19,304 importable titles received a first label; the filter was tested on the trial database. Server data has not yet been updated with this change.
 
-## ۲. ورود
+## 2. Login
 
-- [x] **سمت Moodle (فایل‌های پل روی FTPS؛ تست واقعی ورود هنوز مانده)**
-  - [x] افزودن `lang` به پاسخ `profile.php` و `validate.php` در `moodle/local/questlibrary/lib.php`
-  - [x] آپلود `lib.php` جدید با FTPS روی Moodle و تأیید فایل روی سرور
-  - [x] تنظیم `library_url` در `config.php` به `https://quest-library.impirex.com/auth/moodle`
-  - [x] افزودن IP سرور کتابخانه (`109.228.51.248`) به `allowed_ips`
-  - [x] علت 403 در `launch.php` مشخص شد: Cloudflare پیش از Moodle پاسخ `cf-mitigated: challenge` می‌دهد. همین پاسخ برای `profile.php` و `validate.php` از سرور کتابخانه تأیید شد؛ ورود سرتاسری تا رفع این مانع تأیید نشده است.
-- [x] **ورود با یک کلیک** (`/auth/moodle?token=…`)
-  - [x] بررسی امضای HMAC-SHA256 با کلید مشترک
-  - [x] رد توکن منقضی، یا با `exp` بیش از ۱۲۰ ثانیه جلوتر
-  - [x] رد nonce تکراری
-  - [x] گرفتن اطلاعات کاربر از `profile.php` و ساخت یا به‌روزرسانی ردیف `users`
-- [x] **صفحهٔ ورود با نام کاربری و رمز Moodle** از طریق `validate.php`
-  - [x] رمز ذخیره و لاگ نشود
-  - [x] پیام خطای یکسان برای همهٔ حالت‌های ناموفق
-  - [x] محدودیت تلاش در سمت کتابخانه هم
-- [x] **ورود ادمین کتابخانه** با حساب محلی و لینک جدا
-- [x] کوکی session: `httpOnly`، `Secure`، `SameSite=Lax`، عمر ۸ ساعت
-- [x] بستن همهٔ صفحه‌ها بدون ورود، و صفحه‌های ادمین برای غیرادمین
-- [x] تنظیم سه متغیر `MOODLE_BASE_URL`، `QUEST_BRIDGE_KEY`، `APP_BASE_URL` در Plesk (به‌علاوهٔ `CLIENT_IP_HEADER`)
-- [x] بررسی اینکه IP واقعی بازدیدکننده در Plesk به Node می‌رسد (برای محدودیت تلاش؛ nginx مقدار `X-Real-IP` را بازنویسی می‌کند)
+- [x] **Moodle side (bridge files on FTPS; a real login test is still open)**
+  - [x] Add `lang` to the `profile.php` and `validate.php` responses in `moodle/local/questlibrary/lib.php`
+  - [x] Upload the new `lib.php` to Moodle over FTPS and confirm the file on the server
+  - [x] Set `library_url` in `config.php` to `https://quest-library.impirex.com/auth/moodle`
+  - [x] Add the library server IP (`109.228.51.248`) to `allowed_ips`
+  - [x] The 403 on `launch.php` was identified: Cloudflare answers `cf-mitigated: challenge` before Moodle. The same response was confirmed for `profile.php` and `validate.php` from the library server; end-to-end login is not confirmed until this block is removed.
+- [x] **One-click login** (`/auth/moodle?token=…`)
+  - [x] Check the HMAC-SHA256 signature with the shared key
+  - [x] Reject an expired token, or one whose `exp` is more than 120 seconds ahead
+  - [x] Reject a repeated nonce
+  - [x] Read the user from `profile.php` and create or update the `users` row
+- [x] **Login page with the Moodle username and password**, through `validate.php`
+  - [x] The password is not stored and not logged
+  - [x] The same error message for every failed case
+  - [x] Attempt limit on the library side as well
+- [x] **Library-admin login** with a local account and a separate link
+- [x] Session cookie: `httpOnly`, `Secure`, `SameSite=Lax`, 8-hour lifetime
+- [x] Close every page without login, and the admin pages to non-admins
+- [x] Set `MOODLE_BASE_URL`, `QUEST_BRIDGE_KEY` and `APP_BASE_URL` in Plesk (plus `CLIENT_IP_HEADER`)
+- [x] Check that the visitor's real IP reaches Node on Plesk (for the attempt limit; nginx overwrites `X-Real-IP`)
 
-## ۳. زبان و ظاهر
+## 3. Language and appearance
 
-- [x] سه زبان: English، فارسی، العربية
-  - [x] پیش‌فرض انگلیسی؛ زبان پروفایل Moodle در اولین ورود
-  - [x] انتخاب زبان در بالای صفحه و ذخیرهٔ آن
-  - [x] `dir="rtl"` برای فارسی و عربی، `ltr` برای انگلیسی
-  - [x] عنوان و نام نویسنده همیشه با خط اصلی (`dir="auto"`)
-- [x] رنگ‌ها طبق طرح ارسالی (آبی `#003889`). قلم: Inter برای انگلیسی، Vazirmatn برای فارسی و عربی
-- [x] قالب مشترک صفحه‌ها: سربرگ، نام کاربر، زبان، منوی کتابخانه / جستجو (علاقه‌مندی‌ها با صفحه‌اش در هفتهٔ بعد)
-- [x] نمایش درست روی موبایل (۳۶۰ پیکسل) و کامپیوتر
+- [x] Three languages: English, Persian, Arabic
+  - [x] English by default; the Moodle profile language on first login
+  - [x] Language choice at the top of the page, and it is saved
+  - [x] `dir="rtl"` for Persian and Arabic, `ltr` for English
+  - [x] Title and author name always in their own script (`dir="auto"`)
+- [x] Colours from the design that was sent (blue `#003889`). Fonts: Inter for English, Vazirmatn for Persian and Arabic
+- [x] Shared page frame: header, user name, language, Library / Search menu (Favourites arrives with its page next week)
+- [x] Correct display on a phone (360 pixels) and on a computer
 
-## ۴. جستجو (MVP)
+## 4. Search (MVP)
 
-- [x] جستجو در عنوان، نویسنده و ناشر
-- [x] نرمال‌سازی فارسی و عربی، هم برای متن ذخیره‌شده هم برای عبارت جستجو
-  - [x] ی/ي/ى، ک/ك
-  - [x] أ/إ/آ/ا، ؤ، ئ، ة/ه
-  - [x] حذف اعراب و کشیده (ـ)
-  - [x] تست واحد برای هر حالت
-- [x] محدود کردن جستجو به یک فیلد: عنوان، نویسنده، ناشر، سال
-- [x] فیلتر زبان کتاب و دسته، به شکل چیپ قابل حذف
-- [x] مرتب‌سازی: بهترین تطابق، عنوان، جدیدترین سال
-- [x] صفحه‌بندی و نگه داشتن جستجو، فیلتر و صفحه در آدرس
-- [x] حالت «بدون نتیجه»: نگه داشتن عبارت و پیشنهاد حذف فیلتر
+- [x] Search title, author and publisher
+- [x] Persian and Arabic normalisation, for both the stored text and the search phrase
+  - [x] ی/ي/ى, ک/ك
+  - [x] أ/إ/آ/ا, ؤ, ئ, ة/ه
+  - [x] Strip diacritics and tatweel (ـ)
+  - [x] A unit test for each case
+- [x] Limit the search to one field: title, author, publisher, year
+- [x] Filter by book language and category, as removable chips
+- [x] Sort: best match, title, newest year
+- [x] Pagination, keeping the search, filters and page in the address
+- [x] "No results" state: keep the phrase and suggest removing a filter
 
-## ۵. صفحه‌ها
+## 5. Pages
 
-- [x] ورود (طرح ۱ و ۲)
-- [x] خانهٔ جستجو: کادر جستجو، کتاب‌های اخیر، شش دسته (طرح ۳)
-- [x] نتایج (طرح ۴)
-- [x] فهرست همهٔ کتاب‌ها و فهرست هر دسته
-- [ ] بازبینی متن‌های فارسی و عربی توسط Mehrdad و Manal (فهرست موارد در `library/docs/agents/Agent3-report.md`)
-- [x] صفحهٔ کتاب: جزئیات، کتابخانهٔ مبدأ (طرح ۶)
-- [ ] دکمهٔ «خواندن» روی صفحهٔ کتاب، همراه صفحهٔ خواندن (هفتهٔ بعد)
-- [x] صفحه‌های خطا: دسترسی ندارد، کتاب پیدا نشد، session تمام شد
+- [x] Login (designs 1 and 2)
+- [x] Search home: search box, recent books, six categories (design 3)
+- [x] Results (design 4)
+- [x] List of every book, and the list for each category
+- [ ] Review of the Persian and Arabic copy by Mehrdad and Manal (the list is in `library/docs/agents/Agent3-report.md`)
+- [x] Book page: details and source library (design 6)
+- [ ] "Read" button on the book page, with the reading page (next week)
+- [x] Error pages: access denied, book not found, session expired
 
-صفحهٔ کتابدار هوشمند (طرح ۵) به بخش هوشمند وابسته است. تا آن زمان دکمه‌ای برایش نشان داده نمی‌شود.
+The smart-librarian page (design 5) depends on the smart section. Until then, no button is shown for it.
 
-## ۶. pipeline کتاب‌ها
+## 6. Book pipeline
 
-- [x] صف ورود فهرست کتاب‌ها به PostgreSQL، قابل ادامه بعد از توقف؛ بدون اجرای دوبارهٔ OCR
-- [x] ثبت خطا و تلاش هر کتاب، با امکان اجرای دوبارهٔ کتاب‌های ناموفق
-- [x] ناظر مستقل صف و هشدار ایمیلی SendGrid؛ کلید خالی یا ناموجود یعنی بدون ارسال. ارسال آزمایشی با پاسخ شبیه‌سازی‌شده بررسی شد.
+- [x] Queue that loads the book catalogue into PostgreSQL and can resume after a stop; it does not run OCR again
+- [x] Record the error and the attempt for each book, with a way to run the failed books again
+- [x] A separate queue monitor and a SendGrid email alert; a missing or empty key means no email is sent. A trial send was checked against a simulated response.
 
-راهنمای اجرا: [`library/docs/book-queue.md`](../../library/docs/book-queue.md). صف هنوز روی سرور زمان‌بندی نشده است.
+Run guide: [`library/docs/book-queue.md`](../../library/docs/book-queue.md). The queue is not yet scheduled on the server.
 
-## ۷. تست
+## 7. Tests
 
-- [x] تست واحد نرمال‌سازی (تسک ۴)
-- [x] تست توکن: امضای غلط، منقضی، nonce تکراری
-- [ ] ورود واقعی با حساب `elibrarytestuser` از هر دو راه
-- [x] رد دسترسی بدون ورود و رد صفحهٔ ادمین برای دانشجو (تست واحد؛ بررسی دستی روی سرور مانده)
-- [x] بررسی دستی در مرورگر روی دیتابیس محلی با ۳۰۰ کتاب واقعی: ورود، خانه، جستجو و صفحهٔ کتاب
-- [x] ورود محلی با حساب آزمایشی `test` روی `http://localhost:3100` (فقط وقتی `DEV_TEST_LOGIN=1`؛ روی سرور این مسیر وجود ندارد)
-- [ ] تست خودکار مرورگر برای ورود، جستجو و صفحهٔ کتاب، به سه زبان
+- [x] Normalisation unit tests (task 4)
+- [x] Token tests: bad signature, expired, repeated nonce
+- [ ] A real login with the `elibrarytestuser` account, both ways
+- [x] Deny access without login, and deny the admin page to a student (unit test; a manual check on the server remains)
+- [x] Manual browser check on the local database with 300 real books: login, home, search and the book page
+- [x] Local login with the trial account `test` at `http://localhost:3100` (only when `DEV_TEST_LOGIN=1`; this route does not exist on the server)
+- [x] Automated browser test for login, search and the book page, in all three languages (`npm run test:browser`)
 
-## ۸. پیگیری از دیگران
+## 8. Follow-up with others
 
-- [ ] **Andrew:** لینک منو بعد از «My courses» به `launch.php`
-- [ ] **Andrew:** وجود staging برای Moodle
-- [ ] **Tomas:** یک دسته یا چند دسته برای هر کتاب
-- [ ] **Manal:** گیرندهٔ فرم «درخواست کتاب»، و فایل ویدیو
-- [ ] **Farzin:** تأیید ادامهٔ دسته‌بندی (۱۷۲ از ۳۰۰ نمونه بی‌دسته ماند)
-- [ ] **Farzin:** اصلاح خط «Hosting: QUEST's own server» در [`Farzin-plan-1Dec-31Mar-2027.md`](Farzin-plan-1Dec-31Mar-2027.md)
+- [ ] **Andrew:** a menu link after "My courses" to `launch.php`
+- [ ] **Andrew:** whether a Moodle staging environment exists
+- [ ] **Tomas:** one category per book, or more than one
+- [ ] **Manal:** who receives the "Request this book" form, and the video file
+- [ ] **Farzin:** confirm that categorisation continues (172 of the 300 samples stayed uncategorised)
+- [ ] **Farzin:** correct the line "Hosting: QUEST's own server" in [`Farzin-plan-1Dec-31Mar-2027.md`](Farzin-plan-1Dec-31Mar-2027.md)
 
-## یادآوری‌های هفتهٔ بعد
+## Reminders for next week
 
-- ۱۴ دسامبر ساعت ۱۰: پیش‌نویس گزارش پیشرفت برای Matt
-- ۱۵ دسامبر: چک‌لیست نهایی اعتبارسنجی از Peter و Matt
-- ۱۶ دسامبر ساعت ۱۶:۰۰ CET: جلسهٔ آمادگی اعتبارسنجی
-- ۱۸ دسامبر: تأیید کتبی رویکرد بخش هوشمند، لیست کپی‌رایت، لیست نقش‌ها
+- 14 December, 10:00: draft progress report for Matt
+- 15 December: final accreditation checklist from Peter and Matt
+- 16 December, 16:00 CET: accreditation preparation meeting
+- 18 December: written confirmation of the smart-section approach, the copyright list, and the roles list
 
-خواسته‌های Manal که برای بعد از این هفته‌اند، در [`QUEST-manal-requests-checklist.md`](QUEST-manal-requests-checklist.md) هستند.
+Manal's requests that come after this week are in [`QUEST-manal-requests-checklist.md`](QUEST-manal-requests-checklist.md).

@@ -1,72 +1,72 @@
-# QUEST — کارهای هفته ۱ تا ۳ (۱ تا ۲۱ دسامبر ۲۰۲۶)
+# QUEST — tasks for weeks 1 to 3 (1–21 December 2026)
 
-بر اساس برنامه‌ی Farzin-plan-1Dec-31Mar-2027 و آنچه تا ۸ دسامبر می‌دانیم.
-وضعیت: ✅ انجام شد · 🔄 در جریان · ⏳ منتظر دیگران · ⬜ شروع نشده
+Based on the Farzin-plan-1Dec-31Mar-2027 plan and what we knew by 8 December.
+Status: ✅ done · 🔄 in progress · ⏳ waiting on others · ⬜ not started
 
 ---
 
-## هفته ۱ — ۱ تا ۷ دسامبر: دسترسی، طراحی لاگین، قرارداد API
+## Week 1 — 1–7 December: access, login design, API contract
 
-| کار | مسئول | وضعیت |
+| Work | Owner | Status |
 |---|---|---|
-| ایمیل QUEST | Andrew / Mina | ✅ |
-| دسترسی FTP | Andrew / Mina | ✅ |
-| اکانت تست دانشجو در Moodle (`elibrarytestuser`) | Andrew | ✅ ساخته شد ۶ دسامبر (اکانت استاد لازم نیست) |
-| محیط staging | Andrew / Mina | ⏳ معلوم نیست — باید پیگیری شود |
-| طراحی دقیق لاگین: ساختار توکن (عمر، امضا، یک‌بارمصرف)، نقش‌ها، مدت session، اتصال به Moodle | ImpireX | ✅ در فاز ۱ فقط برای کتابخانه ساخته می‌شود؛ پرتال همان ورود را استفاده می‌کند |
-| قرارداد API با SMS و Moodle (چه داده‌ای رد و بدل می‌شود) | Farzin | ✅ خود Imperial Tech مشخص می‌کند. کتابخانه از Moodle فقط شناسه، نام کاربری، ایمیل، نام و زبان می‌گیرد. پرتال همان ورود را دارد و نمره و کارنامهٔ غیررسمی را فقط‌خواندنی از Moodle می‌خواند؛ نقش‌ها را خودش نگه می‌دارد. SMS در فاز ۱ لازم نیست؛ شهریه و وضعیت تحصیلی برای فاز ۲ و ۳ است |
-| انتخاب ابزار استخراج متن فارسی و عربی | ImpireX | ✅ Tesseract با مدل دقیق عربی |
-| چک‌لیست اولیه‌ی اعتبارسنجی | Peter / Matt | ✅ عملاً با بسته‌ی Manal پوشش داده شد (سؤالات مصاحبه، MCP 4/6/7/8/9) |
-| درخواست پیوستن به تیم MCP 4 (گواهی دیجیتال / Europass) | Farzin → Ghaith | ✅ از طرف Farzin کاری نمانده |
+| QUEST email | Andrew / Mina | ✅ |
+| FTP access | Andrew / Mina | ✅ |
+| Moodle test student account (`elibrarytestuser`) | Andrew | ✅ created on 6 December (a teacher account is not needed) |
+| Staging environment | Andrew / Mina | ⏳ unknown — needs a follow-up |
+| Detailed login design: token shape (lifetime, signature, one-time use), roles, session length, connection to Moodle | ImpireX | ✅ in phase 1 it is built for the library only; the portal uses the same login |
+| API contract with SMS and Moodle (what data is exchanged) | Farzin | ✅ Imperial Tech decides this. The library takes only the id, username, email, name and language from Moodle. The portal uses the same login and reads grades and the unofficial transcript from Moodle as read-only; it keeps the roles itself. SMS is not needed in phase 1; fees and academic status are for phases 2 and 3 |
+| Choose the Persian and Arabic text-extraction tool | ImpireX | ✅ Tesseract with the accurate Arabic model |
+| First accreditation checklist | Peter / Matt | ✅ covered in practice by Manal's pack (interview questions, MCP 4/6/7/8/9) |
+| Request to join the MCP 4 team (digital certificate / Europass) | Farzin → Ghaith | ✅ nothing left on Farzin's side |
 
-**جمع‌بندی هفته ۱:** تقریباً کامل. فقط staging باز مانده است.
+**Week 1 summary:** nearly complete. Only staging is still open.
 
 ---
 
-## هفته ۲ — ۸ تا ۱۴ دسامبر: ساخت کتابخانه و pipeline کتاب‌ها (بخش اول)
+## Week 2 — 8–14 December: build the library and the book pipeline (part one)
 
-| کار | مسئول | وضعیت |
+| Work | Owner | Status |
 |---|---|---|
-| طرح اولیهٔ شش صفحهٔ هفتهٔ دوم (ورود، جستجو، نتایج، کتابدار، صفحهٔ کتاب) و ارسال PDF بازبینی | ImpireX | ✅ ۸ دسامبر برای Matt، Tomas، Peter، Mehrdad، Manal، Andrew و Mina فرستاده شد. نظرها تا ۱۰ دسامبر؛ ساخت از جمعه ۱۱ دسامبر |
-| MVP کتابخانه: جستجو، نمایش، دسترسی بر اساس نقش | ImpireX | ⬜ |
-| لاگین با یک کلیک از منوی Moodle (توکن) | ImpireX | ⬜ |
-| صفحه‌ی لاگین با نام کاربری و رمز Moodle | ImpireX | ⬜ |
-| اکانت جدا برای ادمین‌های کتابخانه | ImpireX | ⬜ |
-| کمک ادمین Moodle: لینک یا دکمه‌ی کتابخانه در منو و تحویل توکن یا پلاگین | Andrew | ⬜ |
-| آپلود گروهی فایل‌ها و استخراج متن (OCR برای PDFهای اسکن‌شده) | ImpireX | ✅ |
-| صف پردازش قابل ادامه، لاگ خطا، هشدار ایمیلی | ImpireX | ⬜ |
-| اجرای کامل pipeline روی ۵۰ کتاب آزمایشی (حدود ۱۴ دسامبر) | ImpireX | ✅ |
-| اندازه‌گیری زمان و هزینه‌ی هر کتاب برای تخمین ۱۲۰۰ کتاب | ImpireX | ✅ |
-| **ساختار دسته‌بندی کتاب‌ها (taxonomy) تا ۱۱ دسامبر** | QUEST (Tomas / تیم آکادمیک) | ✅ شش دسته در [`QUEST-book-categories.md`](../../data/books/QUEST-book-categories.md) |
-| فهرست فایل‌های دو کتابخانهٔ توماس در [`QUEST-books.csv`](../../data/books/QUEST-books.csv) | ImpireX | ✅ ۵۹۱۳۰ ردیف؛ صف پوشه‌ها خالی است |
-| دسته‌بندی کتاب‌ها با عامل‌های خود Imperial Tech در همان شش دسته (قول Farzin به Tomas) | Farzin | 🔄 نمونهٔ ۳۰۰ عنوان در [`QUEST-books-categoriesed.csv`](../../data/books/QUEST-books-categoriesed.csv): ۱۲۸ دسته گرفتند، ۱۷۲ خالی ماندند. بقیه بعد از تأیید Farzin |
-| **پیش‌نویس گزارش پیشرفت برای Matt** (یادآوری ۱۴ دسامبر ساعت ۱۰) | Quest → Farzin | ⬜ |
+| First design of the six week-2 pages (login, search, results, librarian, book page) and sending the review PDF | ImpireX | ✅ sent on 8 December to Matt, Tomas, Peter, Mehrdad, Manal, Andrew and Mina. Comments by 10 December; building starts Friday 11 December |
+| Library MVP: search, viewing, role-based access | ImpireX | ⬜ |
+| One-click login from the Moodle menu (token) | ImpireX | ⬜ |
+| Login page with the Moodle username and password | ImpireX | ⬜ |
+| Separate accounts for library admins | ImpireX | ⬜ |
+| Moodle admin help: a library link or button in the menu, and handing over the token or the plugin | Andrew | ⬜ |
+| Bulk file upload and text extraction (OCR for scanned PDFs) | ImpireX | ✅ |
+| Resumable processing queue, error log, email alert | ImpireX | ⬜ |
+| Run the full pipeline on 50 pilot books (around 14 December) | ImpireX | ✅ |
+| Measure time and cost per book, to estimate the 1,200 books | ImpireX | ✅ |
+| **Book category structure (taxonomy) by 11 December** | QUEST (Tomas / academic team) | ✅ six categories in [`QUEST-book-categories.md`](../../data/books/QUEST-book-categories.md) |
+| File list of Tomas's two libraries in [`QUEST-books.csv`](../../data/books/QUEST-books.csv) | ImpireX | ✅ 59,130 rows; the folder queue is empty |
+| Categorise the books with Imperial Tech's own agents, in the same six categories (Farzin's promise to Tomas) | Farzin | 🔄 a sample of 300 titles in [`QUEST-books-categoriesed.csv`](../../data/books/QUEST-books-categoriesed.csv): 128 were categorised, 172 stayed empty. The rest waits for Farzin's confirmation |
+| **Draft progress report for Matt** (reminder 14 December at 10:00) | Quest → Farzin | ⬜ |
 
 ---
 
-## هفته ۳ — ۱۵ تا ۲۱ دسامبر: ادامه‌ی ساخت و ورودی‌های QUEST
+## Week 3 — 15–21 December: continue the build, and inputs from QUEST
 
-| کار | مسئول | وضعیت |
+| Work | Owner | Status |
 |---|---|---|
-| تست‌های جستجوی فارسی و عربی: «ی/ي» و «ک/ك»، نادیده گرفتن اعراب، راست‌به‌چپ، PDF اسکن‌شده | ImpireX | ⬜ |
-| تست‌های لاگین: انقضای توکن، رد دسترسی غیرمجاز، نقش‌ها (با اکانت تست دانشجو) | ImpireX | ⬜ |
-| صفحه‌ی بازبینی و اصلاح دسته‌بندی‌ها | ImpireX | ⬜ دسته را عامل‌های Imperial Tech می‌گذارند؛ این صفحه برای اصلاح است |
-| **چک‌لیست نهایی اعتبارسنجی تا ۱۵ دسامبر** (دامنه‌ی فاز ۱ از روی آن بسته می‌شود) | Peter / Matt | ⏳ |
-| **جلسه‌ی آمادگی اعتبارسنجی — ۱۶ دسامبر ساعت ۱۶:۰۰ CET** (۱۵:۰۰ لندن) | Farzin | ⬜ آماده کردن جواب ۱۰ سؤال تیم کتابخانه |
-| **ارسال گزارش پیشرفت به Matt قبل از جلسه‌ی هیئت امنا (۱۸ دسامبر)** | Farzin | ⬜ |
-| **لیست کپی‌رایت کتاب‌های بسته‌ی اول تا ۱۸ دسامبر** | QUEST | ⏳ |
-| **تأیید کتبی رویکرد بخش هوشمند تا ۱۸ دسامبر** | QUEST | ⏳ |
-| **لیست نقش‌ها (چه کسی کدام فرم را مدیریت می‌کند) تا ۱۸ دسامبر** | QUEST | ⏳ |
-| تست اولیه‌ی احراز هویت و اتصال‌ها | ImpireX | ⬜ |
+| Persian and Arabic search tests: ی/ي and ک/ك, ignoring diacritics, right-to-left, a scanned PDF | ImpireX | ⬜ |
+| Login tests: token expiry, denial of unauthorised access, roles (with the test student account) | ImpireX | ⬜ |
+| Page to review and correct categories | ImpireX | ⬜ Imperial Tech's agents set the category; this page is for corrections |
+| **Final accreditation checklist by 15 December** (phase 1 scope is closed from it) | Peter / Matt | ⏳ |
+| **Accreditation preparation meeting — 16 December, 16:00 CET** (15:00 London) | Farzin | ⬜ prepare answers to the library team's 10 questions |
+| **Send the progress report to Matt before the board meeting (18 December)** | Farzin | ⬜ |
+| **Copyright list for the first batch of books, by 18 December** | QUEST | ⏳ |
+| **Written confirmation of the smart-section approach, by 18 December** | QUEST | ⏳ |
+| **Roles list (who manages which form), by 18 December** | QUEST | ⏳ |
+| First test of authentication and the connections | ImpireX | ⬜ |
 
-> همه‌ی کارهایی که به Andrew، Mina، Peter یا Matt وابسته‌اند باید قبل از تعطیلات تمام شوند (تعطیلات تیم QUEST از ۲۰ دسامبر تا ۸ ژانویه).
+> Everything that depends on Andrew, Mina, Peter or Matt must be finished before the holiday (the QUEST team is away from 20 December to 8 January).
 
 ---
 
-## نکته‌های مهم
+## Important notes
 
-- **تفاوت با برنامه:** در برنامه بخش هوشمند «مبتنی بر مفهوم» با pgvector و خلاصه‌سازی آمده، ولی تصمیم فنی ۴ دسامبر Ninja این است: بدون خلاصه‌سازی، RAG با embedding رایگان bge-m3 و Qdrant روی agents.impirex.com، و ساخت آن حدود ۳ تا ۴ هفته بعد از OCR. بهتر است یکی از این دو را نهایی کنی، چون روی «تأیید کتبی ۱۸ دسامبر» و ریسک کپی‌رایت اثر دارد.
-- **هزینه OCR و RAG:** به عهده Quest Academy نیست. OCR با تجهیزات خود Imperial Tech و بدون توکن عمومی انجام شده و به همین شکل ادامه دارد. هزینه OCR و ساخت RAG با Imperial Tech است.
-- جزئیات پردازش کتاب‌ها (OCR) را در جلسه‌های QUEST مطرح نکن مگر خودت بخواهی.
-- بعد از اولین ورود با اکانت تست، رمز را عوض کن و در Vault نگه دار.
-- سفر ارزیابی ترکیه: ۴ تا ۶ فوریه ۲۰۲۷.
+- **Difference from the plan:** the plan describes a "concept-based" smart section with pgvector and summarisation, but the technical decision of 4 December (Ninja) is: no summarisation, RAG with the free bge-m3 embedding and Qdrant on agents.impirex.com, built about 3 to 4 weeks after OCR. One of the two should be settled, because it affects the written confirmation on 18 December and the copyright risk.
+- **OCR and RAG cost:** this is not Quest Academy's cost. OCR has been done on Imperial Tech's own equipment, without a public token, and it continues that way. The cost of OCR and of building the RAG is Imperial Tech's.
+- Do not raise the details of book processing (OCR) in QUEST meetings unless you choose to.
+- After the first login with the test account, change the password and keep it in the vault.
+- Turkey evaluation visit: 4–6 February 2027.

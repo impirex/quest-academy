@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Quest Academy Library — Progress Report, 1–14 December 2026</title>
+<style>
+:root{
+  --navy:#0E2446; --navy-2:#2B4A7A; --navy-3:#6F86AD;
+  --tint:#EAF0F8; --tint-2:#F5F8FC; --rule:#CBD5E4;
+  --ink:#000; --ink-2:#2A2E35; --muted:#5B6472;
+  --amber:#B7791F; --amber-bg:#FDF6E7;
+}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.6}
+body{margin:0}
+.nw{white-space:nowrap}
+[lang=fa]{unicode-bidi:isolate;direction:rtl;font-family:"Vazirmatn","Geeza Pro",sans-serif;font-weight:600;color:var(--navy)}
+
+@page{
+  size:A4; margin:22mm 18mm 20mm 18mm;
+  @top-left{content:"QUEST ACADEMY · DIGITAL LIBRARY";font-family:"Avenir Next",sans-serif;font-size:7pt;font-weight:600;letter-spacing:.18em;color:#0E2446;vertical-align:bottom;padding-bottom:5mm}
+  @top-right{content:"Progress Report · 14 December 2026";font-family:"Avenir Next",sans-serif;font-size:7pt;color:#0E2446;vertical-align:bottom;padding-bottom:5mm}
+  @bottom-left{content:"Prepared by Imperial Tech";font-family:"Avenir Next",sans-serif;font-size:7pt;color:#3A3F47;vertical-align:top;padding-top:5mm}
+  @bottom-right{content:counter(page) " / " counter(pages);font-family:"Avenir Next",sans-serif;font-size:7pt;font-weight:600;color:#0E2446;vertical-align:top;padding-top:5mm}
+}
+@page cover{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+
+/* ---------- cover ---------- */
+.cover{page:cover;width:210mm;height:296.8mm;color:#fff;position:relative;overflow:hidden;padding:20mm 22mm 18mm;display:flex;flex-direction:column;
+  background:radial-gradient(110mm 110mm at 178mm 66mm,#1C3A66 0%,rgba(28,58,102,0) 70%),linear-gradient(160deg,#0F2748 0%,#0A1C36 100%)}
+.cv-art{position:absolute;left:0;top:0;width:210mm;height:296.8mm;z-index:0}
+.cover > *:not(.cv-art){position:relative;z-index:1}
+.cv-top{display:flex;justify-content:space-between;align-items:center}
+.cv-logo{height:11mm;width:auto;display:block}
+.cv-for{font-size:7pt;letter-spacing:.22em;text-transform:uppercase;text-align:right;line-height:1.55}
+.cv-for span{display:block;opacity:.6}
+.cv-for b{font-weight:600;letter-spacing:.2em}
+
+.cv-main{margin-top:64mm}
+.cv-eyebrow{display:flex;align-items:center;gap:3mm;font-size:8pt;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#A9C2E8;margin-bottom:7mm}
+.cv-eyebrow::before{content:"";width:9mm;height:0.5mm;background:#A9C2E8}
+.cover h1{font-size:44pt;line-height:1.02;font-weight:700;margin:0 0 8mm;letter-spacing:-.015em}
+.cv-sub{font-size:11.5pt;line-height:1.55;max-width:118mm;color:rgba(255,255,255,.82);margin:0}
+
+.cv-status{margin-top:auto;margin-bottom:12mm;display:grid;grid-template-columns:repeat(3,1fr);border-top:0.3mm solid rgba(255,255,255,.28);border-bottom:0.3mm solid rgba(255,255,255,.28)}
+.cv-st{padding:5.5mm 5mm 5.5mm 0}
+.cv-st + .cv-st{padding-left:6mm;border-left:0.3mm solid rgba(255,255,255,.18)}
+.cv-st span{display:block;font-size:6.8pt;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:2mm}
+.cv-st b{display:flex;align-items:center;gap:2.2mm;font-size:12.5pt;font-weight:700}
+.cv-st b::before{content:"";width:2.2mm;height:2.2mm;border-radius:50%;background:#7FD1A8;flex:none}
+.cv-st em{display:block;font-style:normal;font-size:7.6pt;line-height:1.4;color:rgba(255,255,255,.7);margin-top:1.4mm}
+
+.cv-meta{display:grid;grid-template-columns:1.05fr 1fr 0.9fr 1.15fr;gap:6mm}
+.cv-meta span{display:block;font-size:6.6pt;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.58);margin-bottom:1.4mm}
+.cv-meta b{font-weight:600;font-size:9pt;line-height:1.35}
+.cv-foot{margin-top:9mm;padding-top:4mm;border-top:0.3mm solid rgba(255,255,255,.16);display:flex;justify-content:space-between;font-size:6.8pt;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+
+/* coming dates, on a light page */
+.tl{margin:2mm 0 9mm;break-inside:avoid}
+.tl-track{position:relative;height:19mm;border-top:0.5mm solid var(--navy);margin:5mm 14mm 0}
+.tl-pt{position:absolute;top:0;transform:translateX(-50%);text-align:center;width:32mm}
+.tl-pt::before{content:"";display:block;width:3mm;height:3mm;background:#fff;border:0.5mm solid var(--navy);border-radius:50%;margin:-1.9mm auto 2.4mm}
+.tl-pt.now::before{background:var(--navy)}
+.tl-pt b{display:block;font-size:9.6pt;font-weight:700;color:var(--navy)}
+.tl-pt em{display:block;font-style:normal;font-size:7.4pt;line-height:1.3;color:var(--ink-2);margin-top:.8mm}
+
+/* ---------- body ---------- */
+.eyebrow{font-size:8pt;font-weight:700;letter-spacing:.2em;color:var(--navy-3);margin-bottom:1mm}
+h2{font-size:19pt;line-height:1.15;color:var(--navy);font-weight:700;margin:0 0 5mm;padding-bottom:3mm;border-bottom:0.6mm solid var(--navy);break-after:avoid}
+h3{font-size:11pt;color:var(--navy);font-weight:700;margin:6mm 0 2mm;break-after:avoid}
+p{margin:0 0 3mm}
+strong{font-weight:600}
+code{font-family:"SF Mono",Menlo,monospace;font-size:8.2pt;background:var(--tint);color:var(--navy);padding:.2mm 1.2mm;border-radius:1mm;white-space:nowrap}
+a{white-space:nowrap;color:var(--navy-2);text-decoration:none;border-bottom:0.2mm solid var(--navy-3)}
+.sec{margin:0 0 9mm}
+.brk{break-before:page}
+
+.salute{font-size:11pt;font-weight:600;color:var(--navy);margin:0 0 3mm}
+p.lead{font-size:10.6pt;line-height:1.6;border-left:1.2mm solid var(--navy);padding:1mm 0 1mm 5mm;margin:0 0 7mm}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 7mm;background:var(--navy);color:#fff;border-radius:1.5mm;overflow:hidden}
+.kpi{padding:5mm 5mm 4.5mm;border-left:0.3mm solid rgba(255,255,255,.22)}
+.kpi:first-child{border-left:0}
+.kpi b{display:block;font-size:20pt;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.kpi span{display:block;font-size:7.6pt;line-height:1.35;opacity:.82;margin-top:1.5mm}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:1mm 0 5mm;font-size:8.7pt;line-height:1.45}
+thead{display:table-header-group}
+tr{break-inside:avoid}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:2.2mm 3mm;font-size:7.8pt;letter-spacing:.06em;text-transform:uppercase}
+td{padding:2.3mm 3mm;border-bottom:0.25mm solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--tint-2)}
+td.area{font-weight:600;color:var(--navy);width:38mm}
+td.st{width:31mm}
+td.who{font-weight:600;color:var(--navy);width:40mm}
+td.due{width:24mm;text-align:right;font-weight:600;color:var(--navy);white-space:nowrap}
+th.due{text-align:right}
+
+.pill{display:inline-block;font-size:7pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.6mm 2.2mm;border-radius:5mm;white-space:nowrap}
+.p-ready{background:var(--navy);color:#fff}
+.p-review{background:var(--tint);color:var(--navy);border:0.25mm solid var(--navy-3)}
+.p-next{background:#fff;color:var(--navy);border:0.3mm dashed var(--navy)}
+.p-block{background:var(--amber-bg);color:var(--amber);border:0.25mm solid #E6C27A}
+
+/* callouts */
+.callout{margin:3mm 0 5mm;padding:3.5mm 5mm;background:var(--tint);border-left:1.2mm solid var(--navy);border-radius:0 1.5mm 1.5mm 0;break-inside:avoid}
+.callout p{margin:0}
+.callout p + p{margin-top:2mm}
+.callout .ct{display:block;font-size:7pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-3);margin-bottom:1.2mm}
+.callout.warn{background:var(--amber-bg);border-left-color:var(--amber)}
+.callout.warn .ct{color:var(--amber)}
+
+.meeting{display:flex;align-items:stretch;border:0.35mm solid var(--navy);border-radius:1.5mm;overflow:hidden;margin:2mm 0 8mm;break-inside:avoid}
+.meeting .date{background:var(--navy);color:#fff;padding:3.5mm 6mm;text-align:center;min-width:30mm}
+.meeting .date b{display:block;font-size:20pt;line-height:1;font-weight:700}
+.meeting .date span{display:block;font-size:7.4pt;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:1.2mm}
+.meeting .info{padding:3.5mm 6mm;display:flex;flex-direction:column;justify-content:center}
+.meeting .info b{font-size:11pt;color:var(--navy)}
+.meeting .info span{font-size:8.6pt;color:var(--ink-2)}
+
+.signoff{margin-top:6mm;padding-top:5mm;border-top:0.3mm solid var(--rule);display:flex;justify-content:space-between;align-items:flex-end;break-inside:avoid}
+.signoff p{margin:0}
+.signoff .name{font-size:12pt;font-weight:700;color:var(--navy);margin-top:1mm}
+.signoff .role{font-size:8.4pt;color:var(--muted)}
+.signoff img{height:8mm;width:auto;display:block}
+</style></head>
+<body>
+
+<section class="cover">
+  <svg class="cv-art" viewBox="0 0 210 296.8" aria-hidden="true">
+    <circle cx="178" cy="66" r="80" fill="none" stroke="rgba(255,255,255,.06)" stroke-width=".3"/>
+    <path d="M 144.2 14.0 A 62 62 0 1 1 126.0 32.2" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="134.2" cy="22.2" r="3.3" fill="#A9C2E8" fill-opacity=".75"/>
+    <circle cx="178" cy="66" r="42" fill="none" stroke="rgba(255,255,255,.06)" stroke-width=".3"/>
+  </svg>
+
+  <div class="cv-top">
+    <img class="cv-logo" src="it-logo-white.png" alt="Imperial Tech">
+    <div class="cv-for"><span>Prepared for</span><b>Quest Academy</b></div>
+  </div>
+
+  <div class="cv-main">
+    <div class="cv-eyebrow">Progress Report · Weeks 1–2</div>
+    <h1>Quest Academy<br>Digital Library</h1>
+    <p class="cv-sub">What is ready to look at, how sign-in now works, and what is still needed from QUEST before the holiday.</p>
+  </div>
+
+  <div class="cv-status">
+    <div class="cv-st"><span>Search and book page</span><b>Ready</b><em>On the test site in English, Persian and Arabic</em></div>
+    <div class="cv-st"><span>Sign-in with Moodle</span><b>Working</b><em>Quest Academy Learn username and password</em></div>
+    <div class="cv-st"><span>Arabic wording</span><b>Reviewed</b><em>Manal’s six changes are on the test site</em></div>
+  </div>
+
+  <div class="cv-meta">
+    <div><span>Prepared for</span><b>Matt, Quest Academy</b></div>
+    <div><span>Prepared by</span><b>Farzin, Imperial Tech</b></div>
+    <div><span>Date</span><b>14 December 2026</b></div>
+    <div><span>Test site</span><b>quest-library.impirex.com</b></div>
+  </div>
+
+  <div class="cv-foot"><span>Imperial Tech</span><span>Period 1–14 December 2026</span></div>
+</section>
+
+<section class="sec">
+  <p class="salute">Dear Matt,</p>
+  <p class="lead">This is the progress on the library for the first two weeks. The test site is <a href="https://quest-library.impirex.com">https://quest-library.impirex.com</a>. The pages are in English, Persian and Arabic.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>3</b><span>Languages: English, Persian and Arabic</span></div>
+    <div class="kpi"><b>~300</b><span>Sample books loaded on the test site</span></div>
+    <div class="kpi"><b>59,130</b><span>Titles in the catalogue file</span></div>
+    <div class="kpi"><b>6</b><span>Categories in place</span></div>
+  </div>
+
+  <div class="eyebrow">AT A GLANCE</div>
+  <table>
+    <thead><tr><th>Area</th><th>Status</th><th>Where it stands</th></tr></thead>
+    <tbody>
+      <tr><td class="area">Catalogue search</td><td class="st"><span class="pill p-ready">Ready</span></td><td>Title, author, publisher and year; language and category filters; paged results.</td></tr>
+      <tr><td class="area">Book page</td><td class="st"><span class="pill p-ready">Ready</span></td><td>Title, category, source library, and a note when a book is not yet available to read.</td></tr>
+      <tr><td class="area">Reading page</td><td class="st"><span class="pill p-next">Next</span></td><td>The next piece of work. There is no Read button yet.</td></tr>
+      <tr><td class="area">Arabic wording</td><td class="st"><span class="pill p-ready">Ready</span></td><td>Manal reviewed it on 14 December. Her six changes are on the test site.</td></tr>
+      <tr><td class="area">Persian wording</td><td class="st"><span class="pill p-review">In review</span></td><td>With Mehrdad Sajjadi. Comments due 17 December.</td></tr>
+      <tr><td class="area">Sign-in with Moodle</td><td class="st"><span class="pill p-ready">Ready</span></td><td>A student can sign in with the Quest Academy Learn username and password.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="sec">
+  <div class="eyebrow">01</div>
+  <h2>Ready to look at</h2>
+
+  <h3>Search</h3>
+  <p>A student can search the catalogue by title, author and publisher, limit the search to one of those fields or to a year, and filter by language and by the six categories. Persian and Arabic letters that differ only in shape (<span class="nw"><bdi lang="fa">ی</bdi>&#8239;/&#8239;<bdi lang="fa">ي</bdi></span>, <span class="nw"><bdi lang="fa">ک</bdi>&#8239;/&#8239;<bdi lang="fa">ك</bdi></span>, and the hamza forms) are treated as the same letter. Results are paged, and a search with no match keeps the words the student typed.</p>
+
+  <h3>Book page</h3>
+  <p>The book page shows the title, the category, the source library, and a clear note when the book is in the catalogue but not yet available to read.</p>
+  <div class="callout"><span class="ct">Next piece of work</span><p>There is no Read button yet. The reading page is the next piece of work.</p></div>
+
+  <h3>Wording review</h3>
+  <p>I am a native Persian speaker and I have read the Persian. The review that counts for Persian is Mehrdad Sajjadi's, at Quest. I asked him for comments by 17 December.</p>
+  <p>Manal reviewed the Arabic on 14 December. Her six changes are on the test site: the names of Biblical Theology, Theology and Church History, and Mission and Religions; the newest-year sort; the heading for books opened last; and the student sign-in link.</p>
+
+  <h3>Sample data</h3>
+  <p>About 300 sample books are loaded on the test site, from a catalogue file of 59,130 titles. Author, year and publisher are empty in that sample, so those fields show a dash. The six categories are in place.</p>
+</section>
+
+<section class="sec">
+  <div class="eyebrow">02</div>
+  <h2>Sign-in</h2>
+  <p>Two ways are built for the current Moodle. A student can sign in with the same username and password as Quest Academy Learn, or open the library from the Moodle menu with a short-lived token. A separate username and password exists for library staff.</p>
+
+  <p>Sign-in with the Quest Academy Learn username and password now works on the test site. I will turn off the temporary demonstration account that was used while that check was blocked.</p>
+
+  <h3>Longer term: single sign-on</h3>
+  <p>Andrew replied on 13 December about the longer term. The new Moodle will sign in through SSO. A self-hosted provider will be the source of authentication and authorisation for the academy applications, and it will use OIDC. He cannot give a timeline.</p>
+  <p>I will keep the current Moodle bridge as the interim sign-in, and I will treat OIDC as the prospective sign-in in the library plan. He also asked us to keep the <code>local/questlibrary/</code> folder in mind for the Moodle move that starts in the next few weeks.</p>
+</section>
+
+<section class="sec brk">
+  <div class="eyebrow">03</div>
+  <h2>Needed from QUEST before the holiday</h2>
+  <div class="tl">
+    <div class="eyebrow">THE COMING DATES</div>
+    <div class="tl-track">
+      <div class="tl-pt now" style="left:0%"><b>14 Dec</b><em>This report</em></div>
+      <div class="tl-pt" style="left:25%"><b>15 Dec</b><em>Accreditation checklist</em></div>
+      <div class="tl-pt" style="left:50%"><b>16 Dec</b><em>Accreditation meeting<br>16:00 CET</em></div>
+      <div class="tl-pt" style="left:75%"><b>17 Dec</b><em>Persian wording review</em></div>
+      <div class="tl-pt" style="left:100%"><b>18 Dec</b><em>Copyright and<br>roles lists</em></div>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Who</th><th>What</th><th class="due">By</th></tr></thead>
+    <tbody>
+      <tr><td class="who">Peter and Matt</td><td>The final accreditation checklist. It closes the scope of this phase.</td><td class="due">15 Dec</td></tr>
+      <tr><td class="who">Mehrdad Sajjadi</td><td>The Persian wording review.</td><td class="due">17 Dec</td></tr>
+      <tr><td class="who">QUEST</td><td>The copyright list for the first batch of books, and the roles list.</td><td class="due">18 Dec</td></tr>
+      <tr><td class="who">Andrew and Mina</td><td>Add the menu link after My courses.</td><td class="due">Before the holiday</td></tr>
+    </tbody>
+  </table>
+
+  <div class="meeting">
+    <div class="date"><b>16</b><span>December</span></div>
+    <div class="info"><b>Accreditation preparation meeting</b><span>16 December 2026 at 16:00 CET</span></div>
+  </div>
+
+  <div class="signoff">
+    <div>
+      <p>Kind regards,</p>
+      <p class="name">Farzin</p>
+      <p class="role">Imperial Tech</p>
+    </div>
+    <img src="it-logo-navy.png" alt="Imperial Tech">
+  </div>
+</section>
+
+</body></html>
