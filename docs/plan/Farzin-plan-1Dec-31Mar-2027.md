@@ -28,7 +28,7 @@ Core principle: **no parallel work.** The library is closed first, then the port
 
 ## Decisions Taken
 
-- **Hosting:** QUEST's own server, with the database on the same server
+- **Hosting:** the Imperial Tech server (`quest-library.impirex.com`), with the PostgreSQL database on the same server
 - **Technology:**
   - **Backend:** Node.js, with an API service and a separate queue-based worker for book processing
   - **Frontend:** Next.js

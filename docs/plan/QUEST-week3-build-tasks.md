@@ -82,7 +82,8 @@ Priority if time runs short: **1 → 2 → 3 → 4 → 5**. Sections 6 and 7 can
 - [ ] Advanced search from Manal's list (between other work): AND, OR, NOT, a phrase in quotes, and ISBN search
 - [ ] Combined sort and filters on 59,000 rows: an acceptable speed
 - [x] Automated browser test for login, search and the book page, in all three languages (`npm run test:browser`)
-- [ ] Review of the Persian and Arabic copy by Mehrdad and Manal ([`library/docs/agents/Agent3-report.md`](../../library/docs/agents/Agent3-report.md))
+- [x] Review of the Persian and Arabic copy by Mehrdad and Manal ([`library/docs/agents/Agent3-report.md`](../../library/docs/agents/Agent3-report.md))
+  - Confirmed 18 December 2026: Persian approved by Farzin for now, on behalf of Mehrdad; Arabic approved by Manal.
 
 ## 6. Report and meetings (Farzin)
 
@@ -90,7 +91,7 @@ Priority if time runs short: **1 → 2 → 3 → 4 → 5**. Sections 6 and 7 can
 - [ ] **16 December, 16:00 CET** (15:00 London): accreditation preparation meeting. Have answers ready for the library team's 10 questions.
 - [ ] Send the progress report to Matt before the board meeting (18 December)
 - [ ] Decide the smart section: "concept-based, with summarisation" (the plan) or "RAG with bge-m3 and Qdrant, without summarisation" (the 4 December decision). This affects the written confirmation on 18 December.
-- [ ] Correct the line "Hosting: QUEST's own server" in [`Farzin-plan-1Dec-31Mar-2027.md`](Farzin-plan-1Dec-31Mar-2027.md)
+- [x] Correct the line "Hosting: QUEST's own server" in [`Farzin-plan-1Dec-31Mar-2027.md`](Farzin-plan-1Dec-31Mar-2027.md)
 - [ ] If the final checklist is larger than the 8 working days of phase 1: a management decision before 15 December (more capacity in January, start the portal in late December, or a smaller first batch)
 
 ## 7. Inputs from QUEST, and follow-up

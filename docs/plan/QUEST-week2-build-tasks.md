@@ -13,8 +13,8 @@ Priority if time runs short: **1 → 2 → 3 → 4 → 6**. Tasks 5, 7 and 8 can
 | 1 and 4: database and search | Agent1 (Claude Code, Sonnet) | Done and reviewed |
 | 2: login and session | Agent2 (Claude Code, Opus) | Done, security-reviewed, and the issues fixed |
 | 3 and 5: languages, appearance and pages | Agent3 (Claude Code, Sonnet) | Done and checked in the browser |
-| 0: Plesk connection and the server database | Farzin | The site and PostgreSQL are running on the server (11 December); the Git connection is still open |
-| 6: book pipeline | ImpireX | Queue, error log and SendGrid alert are implemented and tested locally; deployment and scheduling remain |
+| 0: Plesk connection and the server database | Farzin | The site and PostgreSQL are running on the server (11 December); Plesk deploys from the `main` branch through Git (Redeploy) |
+| 6: book pipeline | ImpireX | Queue, error log and email alert are implemented and tested locally; the alert now uses Brevo SMTP instead of SendGrid; scheduling on the server remains |
 | 11 December: local login and fonts | — | Trial login on localhost; Persian and Arabic both use Vazirmatn |
 
 Worker details: [`library/docs/agents/BOARD.md`](../../library/docs/agents/BOARD.md)
@@ -108,7 +108,8 @@ Worker details: [`library/docs/agents/BOARD.md`](../../library/docs/agents/BOARD
 - [x] Search home: search box, recent books, six categories (design 3)
 - [x] Results (design 4)
 - [x] List of every book, and the list for each category
-- [ ] Review of the Persian and Arabic copy by Mehrdad and Manal (the list is in `library/docs/agents/Agent3-report.md`)
+- [x] Review of the Persian and Arabic copy by Mehrdad and Manal (the list is in `library/docs/agents/Agent3-report.md`)
+  - Confirmed 18 December 2026: Persian approved by Farzin for now, on behalf of Mehrdad; Arabic approved by Manal.
 - [x] Book page: details and source library (design 6)
 - [ ] "Read" button on the book page, with the reading page (next week)
 - [x] Error pages: access denied, book not found, session expired
@@ -120,6 +121,7 @@ The smart-librarian page (design 5) depends on the smart section. Until then, no
 - [x] Queue that loads the book catalogue into PostgreSQL and can resume after a stop; it does not run OCR again
 - [x] Record the error and the attempt for each book, with a way to run the failed books again
 - [x] A separate queue monitor and a SendGrid email alert; a missing or empty key means no email is sent. A trial send was checked against a simulated response.
+  - Update 18 December 2026: Brevo SMTP replaces SendGrid (QUEST has no SendGrid free plan); the change is on quest-library branch `ops/brevo-smtp-alerts`, waiting to be merged.
 
 Run guide: [`library/docs/book-queue.md`](../../library/docs/book-queue.md). The queue is not yet scheduled on the server.
 
@@ -139,8 +141,10 @@ Run guide: [`library/docs/book-queue.md`](../../library/docs/book-queue.md). The
 - [ ] **Andrew:** whether a Moodle staging environment exists
 - [ ] **Tomas:** one category per book, or more than one
 - [ ] **Manal:** who receives the "Request this book" form, and the video file
-- [ ] **Farzin:** confirm that categorisation continues (172 of the 300 samples stayed uncategorised)
-- [ ] **Farzin:** correct the line "Hosting: QUEST's own server" in [`Farzin-plan-1Dec-31Mar-2027.md`](Farzin-plan-1Dec-31Mar-2027.md)
+- [x] **Farzin:** confirm that categorisation continues (172 of the 300 samples stayed uncategorised)
+  - Approved on 14 December 2026 (A8). A9 categorised 89 of the 172; 83 stay empty, with reasons in `data/books/QUEST-books-A9-decisions.csv`.
+- [x] **Farzin:** correct the line "Hosting: QUEST's own server" in [`Farzin-plan-1Dec-31Mar-2027.md`](Farzin-plan-1Dec-31Mar-2027.md)
+  - Fixed 18 December 2026: the plan now says the Imperial Tech server (`quest-library.impirex.com`), with PostgreSQL on the same server.
 
 ## Reminders for next week
 
