@@ -38,18 +38,19 @@ Priority if time runs short: **1 → 2 → 3 → 4 → 5**. Sections 6 and 7 can
 
 ## 2. Real login and login tests
 
-- [ ] **Remove the Cloudflare block** on `profile.php` and `validate.php` (a skip rule, or Super Bot Fight Mode; ask Andrew / Mina)
-- [ ] Get the `elibrarytestuser` password from Andrew
-- [ ] A real login with `elibrarytestuser`, both ways
-  - [ ] From the Moodle menu (token)
-  - [ ] From the login page with username and password
+- [x] **Remove the Cloudflare block** on `profile.php` and `validate.php` (a skip rule, or Super Bot Fight Mode; ask Andrew / Mina)
+- [x] Get the `elibrarytestuser` password from Andrew
+- [x] A real login with `elibrarytestuser`, both ways
+  - Done 18 December 2026, after Andrew fixed the Cloudflare block.
+  - [x] From the Moodle menu (token)
+  - [x] From the login page with username and password
 - [ ] Change the test-account password after the first login and keep it in the vault
 - [ ] Login tests (from the plan)
   - [ ] Token expiry
   - [ ] Denial of unauthorised access
   - [ ] Roles: student, library admin
   - [ ] Attempt limit in the library and in `validate.php`
-- [ ] Default language: on first login, the Moodle profile language (Persian or Arabic) is checked with a real account
+- [x] Default language: on first login, the Moodle profile language (Persian or Arabic) is checked with a real account
 - [ ] First test of authentication and the connections (ready for the portal to use)
 
 ## 3. Book reading page

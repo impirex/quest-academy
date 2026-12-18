@@ -55,19 +55,24 @@ Most of this is on the server and belongs to Farzin. The agent prepares the file
 
 ## B. Real login and login tests (week 2 leftover + week 3)
 
-- [ ] **B1 [WAIT] Remove the Cloudflare block** on Moodle `profile.php` and `validate.php`. Cause: Cloudflare answers `cf-mitigated: challenge` before Moodle, so the library server cannot reach them. Ask Andrew or Mina for a skip rule or to turn off Super Bot Fight Mode for those two paths. Library server IP: `109.228.51.248`.
-- [ ] **B2 [WAIT] Get the `elibrarytestuser` password from Andrew.**
-- [ ] **B3 [FARZIN] Real login with `elibrarytestuser`, both ways**, after B1 and B2.
-  - [ ] From the Moodle menu (token, `/auth/moodle?token=…`)
-  - [ ] From the library login page with Moodle username and password (through `validate.php`)
+- [x] **B1 [WAIT] Remove the Cloudflare block** on Moodle `profile.php` and `validate.php`. Cause: Cloudflare answers `cf-mitigated: challenge` before Moodle, so the library server cannot reach them. Ask Andrew or Mina for a skip rule or to turn off Super Bot Fight Mode for those two paths. Library server IP: `109.228.51.248`.
+  - Done 18 December 2026: Andrew fixed the Cloudflare block; the library server now reaches `profile.php` and `validate.php`.
+- [x] **B2 [WAIT] Get the `elibrarytestuser` password from Andrew.**
+  - Done 18 December 2026: Farzin has the password.
+- [x] **B3 [FARZIN] Real login with `elibrarytestuser`, both ways**, after B1 and B2.
+  - Done 18 December 2026: Farzin logged in with `elibrarytestuser` both ways on the live site. The temporary test sign-in (`DEMO_LOGIN`, user `test`) is still switched on in Plesk by Farzin's choice; switch it off (remove `DEMO_LOGIN` and `DEMO_LOGIN_PASSWORD`) before real users arrive.
+  - [x] From the Moodle menu (token, `/auth/moodle?token=…`)
+  - [x] From the library login page with Moodle username and password (through `validate.php`)
 - [ ] **B4 [FARZIN] Change the test-account password after the first login** and keep it in the vault.
+  - 18 December 2026: not confirmed yet whether the password was changed after the first login.
 - [ ] **B5 [AGENT] Login tests (automated).** Add or complete tests for:
   - [ ] Token expiry (expired token rejected; `exp` more than 120 seconds ahead rejected)
   - [ ] Denial of unauthorised access (no session → redirect to login on every page and API route; list the routes checked)
   - [ ] Roles: student cannot open any admin page or admin API; library admin can
   - [ ] Attempt limit in the library, and the behaviour when `validate.php` rate-limits
   - [ ] The same error message for every failed login case (no hint whether the user exists)
-- [ ] **B6 [FARZIN] Default language check** with a real account: first login uses the Moodle profile language (Persian or Arabic). The code is done; only the real-account check is open.
+- [x] **B6 [FARZIN] Default language check** with a real account: first login uses the Moodle profile language (Persian or Arabic). The code is done; only the real-account check is open.
+  - Done 18 December 2026: the first real login opened in the Moodle profile language.
 - [ ] **B7 [AGENT] First test of authentication and connections, "ready for the portal".** Write a short doc in `library/docs/` describing the login contract the portal will reuse: token shape, `profile.php` fields (id, username, email, name, lang), session cookie, roles. Check it matches the code.
 - [ ] **B8 [WAIT] Andrew: add a Moodle menu link after "My courses" to `launch.php`.**
 - [ ] **B9 [WAIT] Andrew: does a Moodle staging environment exist?** (week 1 leftover)
@@ -144,6 +149,7 @@ All **[WAIT]**. Farzin ticks each when the answer arrives.
 - [ ] **G4** 18 Dec, academic team: roles list, who manages which form
 - [ ] **G5** 19 Dec, Andrew: menu link after "My courses" to `launch.php` (same as B8)
 - [ ] **G6** 19 Dec, Andrew / Mina: remove the Cloudflare block, the `elibrarytestuser` password, whether Moodle staging exists (same as B1, B2, B9)
+  - 18 December 2026: Cloudflare block removed and password received (B1, B2). Still open: whether Moodle staging exists (B9).
 - [ ] **G7** 19 Dec, Tomas: one category per book, or more than one (the database already supports more than one)
 - [ ] **G8** 19 Dec, Manal: who receives the "Request this book" form, and the video file
 - [ ] **G9** Andrew: SendGrid API key and verified sender address (same as A5)

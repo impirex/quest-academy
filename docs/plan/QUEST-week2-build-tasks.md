@@ -129,7 +129,8 @@ Run guide: [`library/docs/book-queue.md`](../../library/docs/book-queue.md). The
 
 - [x] Normalisation unit tests (task 4)
 - [x] Token tests: bad signature, expired, repeated nonce
-- [ ] A real login with the `elibrarytestuser` account, both ways
+- [x] A real login with the `elibrarytestuser` account, both ways
+  - Done 18 December 2026 (moved to week 3 as B3), after Andrew fixed the Cloudflare block.
 - [x] Deny access without login, and deny the admin page to a student (unit test; a manual check on the server remains)
 - [x] Manual browser check on the local database with 300 real books: login, home, search and the book page
 - [x] Local login with the trial account `test` at `http://localhost:3100` (only when `DEV_TEST_LOGIN=1`; this route does not exist on the server)
