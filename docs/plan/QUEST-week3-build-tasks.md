@@ -30,7 +30,7 @@ Priority if time runs short: **1 → 2 → 3 → 4 → 5**. Sections 6 and 7 can
 - [ ] Run the book-queue migration (`0004_book_processing.sql`) on the server database
 - [ ] Schedule it on the server (Plesk Scheduled Tasks)
   - [ ] `node scripts/book-queue.mjs work 500`
-  - [ ] `node scripts/book-queue.mjs monitor` every 5 minutes
+  - [ ] `node scripts/book-queue.mjs monitor` once a day (for example 08:00); the worker must not overlap with itself (database lock added, A4)
 - [ ] Set `SENDGRID_API_KEY`, `SENDGRID_FROM_EMAIL` and `BOOK_QUEUE_ALERT_TO` in Plesk (left blank means no email)
 - [ ] Update the server database with language detected from titles (so far this is local only)
 - [ ] Confirm the categorised books: continue categorisation on the remaining 172 uncategorised samples (needs Farzin's confirmation)
