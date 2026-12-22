@@ -31,7 +31,7 @@ Status: ✅ done · 🔄 in progress · ⏳ waiting on others · ⬜ not started
 | Library MVP: search, viewing, role-based access | ImpireX | 🔄 search and the book page are live. Still open (18 December): deploy the reader and the admin sign-in fix (app branch `feat/week3`), then Farzin's live access check (A10) |
 | One-click login from the Moodle menu (token) | ImpireX | ✅ tested with a real account on 18 December, after Andrew fixed the Cloudflare block |
 | Login page with the Moodle username and password | ImpireX | ✅ tested with a real account on 18 December (through `validate.php`) |
-| Separate accounts for library admins | ImpireX | ⬜ |
+| Separate accounts for library admins | ImpireX | ✅ built and tested: own accounts, separate from Moodle, with their own sign-in at `/admin/login` and a temporary password that must be changed. Still open on the live site: `/admin` goes to the student sign-in until week 3 is deployed (use `/admin/login` until then), and a real sign-in with the `farzin` account is part of A10 |
 | Moodle admin help: a library link or button in the menu, and handing over the token or the plugin | Andrew | ✅ confirmed by Farzin on 18 December |
 | Bulk file upload and text extraction (OCR for scanned PDFs) | ImpireX | ✅ |
 | Resumable processing queue, error log, email alert | ImpireX | ✅ built and tested (in `main`). Still open on the server: create the queue tables (A2), schedule the queue in Plesk (A3) and an email provider for the alert (the Brevo version is on branch `ops/brevo-smtp-alerts`, not merged) |
