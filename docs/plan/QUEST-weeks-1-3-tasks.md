@@ -28,13 +28,13 @@ Status: ✅ done · 🔄 in progress · ⏳ waiting on others · ⬜ not started
 | Work | Owner | Status |
 |---|---|---|
 | First design of the six week-2 pages (login, search, results, librarian, book page) and sending the review PDF | ImpireX | ✅ sent on 8 December to Matt, Tomas, Peter, Mehrdad, Manal, Andrew and Mina. Comments by 10 December; building starts Friday 11 December |
-| Library MVP: search, viewing, role-based access | ImpireX | 🔄 search and the book page are live. Still open (18 December): deploy the reader and the admin sign-in fix (app branch `feat/week3`), then Farzin's live access check (A10) |
+| Library MVP: search, viewing, role-based access | ImpireX | 🔄 search and the book page are live. The reader and the admin sign-in fix are live since 22 December. Still open: Farzin's live access check (A10) |
 | One-click login from the Moodle menu (token) | ImpireX | ✅ tested with a real account on 18 December, after Andrew fixed the Cloudflare block |
 | Login page with the Moodle username and password | ImpireX | ✅ tested with a real account on 18 December (through `validate.php`) |
-| Separate accounts for library admins | ImpireX | ✅ built and tested: own accounts, separate from Moodle, with their own sign-in at `/admin/login` and a temporary password that must be changed. Still open on the live site: `/admin` goes to the student sign-in until week 3 is deployed (use `/admin/login` until then), and a real sign-in with the `farzin` account is part of A10 |
+| Separate accounts for library admins | ImpireX | ✅ built and tested: own accounts, separate from Moodle, with their own sign-in at `/admin/login` and a temporary password that must be changed. On the live site `/admin` goes to the staff sign-in since 22 December. Still open: a real sign-in with the `farzin` account, part of A10 |
 | Moodle admin help: a library link or button in the menu, and handing over the token or the plugin | Andrew | ✅ confirmed by Farzin on 18 December |
 | Bulk file upload and text extraction (OCR for scanned PDFs) | ImpireX | ✅ |
-| Resumable processing queue, error log, email alert | ImpireX | ✅ built and tested (in `main`). Still open on the server: create the queue tables (A2), schedule the queue in Plesk (A3) and an email provider for the alert (the Brevo version is on branch `ops/brevo-smtp-alerts`, not merged) |
+| Resumable processing queue, error log, email alert | ImpireX | ✅ built and tested (in `main`). The queue tables exist on the server since 22 December (A2). Still open on the server: schedule the queue in Plesk (A3) and an email provider for the alert (the Brevo version is on branch `ops/brevo-smtp-alerts`, not merged) |
 | Run the full pipeline on 50 pilot books (around 14 December) | ImpireX | ✅ |
 | Measure time and cost per book, to estimate the 1,200 books | ImpireX | ✅ |
 | **Book category structure (taxonomy) by 11 December** | QUEST (Tomas / academic team) | ✅ six categories in [`QUEST-book-categories.md`](../../data/books/QUEST-book-categories.md) |
@@ -48,8 +48,8 @@ Status: ✅ done · 🔄 in progress · ⏳ waiting on others · ⬜ not started
 
 | Work | Owner | Status |
 |---|---|---|
-| Persian and Arabic search tests: ی/ي and ک/ك, ignoring diacritics, right-to-left, a scanned PDF | ImpireX | ✅ built and tested 18 December (E1, E2, E3, E4; on GitHub `main`, not yet deployed). The scanned book is found by "Inside the book" search through its pipeline summary |
-| Login tests: token expiry, denial of unauthorised access, roles (with the test student account) | ImpireX | ✅ automated tests done 18 December on the app branch (not yet deployed) |
+| Persian and Arabic search tests: ی/ي and ک/ك, ignoring diacritics, right-to-left, a scanned PDF | ImpireX | ✅ built and tested 18 December (E1, E2, E3, E4; on GitHub `main`, deployed 22 December). The scanned book is found by "Inside the book" search through its pipeline summary |
+| Login tests: token expiry, denial of unauthorised access, roles (with the test student account) | ImpireX | ✅ automated tests done 18 December on the app branch (deployed 22 December) |
 | Page to review and correct categories | ImpireX | ⬜ Imperial Tech's agents set the category; this page is for corrections |
 | **Final accreditation checklist by 15 December** (phase 1 scope is closed from it) | Peter / Matt | ⏳ |
 | **Accreditation preparation meeting — 16 December, 16:00 CET** (15:00 London) | Farzin | ✅ held on 16 December (confirmed by Farzin on 18 December) |

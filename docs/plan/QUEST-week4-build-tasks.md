@@ -16,7 +16,7 @@ Priority if time runs short: **1 → 2 → 3 → 4**. Sections 5 and 6 can move 
 
 | Work | Owner | Status |
 |---|---|---|
-| 1: deploy week 3 and close the server leftovers | Farzin / ImpireX | ⬜ |
+| 1: deploy week 3 and close the server leftovers | Farzin / ImpireX | 🔄 week 3 is live and the database is migrated (22 December) |
 | 2: finish the 50-book pilot and measure summary quality | ImpireX | 🔄 13 of 50 summarised (18 December) |
 | 3: load the first batch of books through the pipeline | ImpireX | ⬜ |
 | 4: Ninja: categories and text for all documents | Farzin / Ninja / ImpireX | 🔄 spec written 18 December |
@@ -28,10 +28,13 @@ Priority if time runs short: **1 → 2 → 3 → 4**. Sections 5 and 6 can move 
 
 ## 1. Deploy week 3 and close the server leftovers
 
-Week 3 is on GitHub `main` (`3ddcd13`), but the live site still runs week 2 (checked 22 December: `/admin` still goes to the student sign-in).
+Week 3 (`3ddcd13`) is live since 22 December, 23:51 UTC.
 
-- [ ] **[FARZIN] Plesk → Node.js → Redeploy**, then **Run script → `db:migrate`** straight after. It should print `Applied: 0004_book_processing.sql, 0005_reading_page.sql, 0006_book_concepts.sql, 0007_search_indexes.sql, 0008_contents_search.sql`. Run it outside class hours (0007 rewrites the `books` table once). This also closes A2 (queue tables).
+- [x] **[FARZIN] Plesk → Node.js → Redeploy**, then **Run script → `db:migrate`** straight after. It should print `Applied: 0004_book_processing.sql, 0005_reading_page.sql, 0006_book_concepts.sql, 0007_search_indexes.sql, 0008_contents_search.sql`. Run it outside class hours (0007 rewrites the `books` table once). This also closes A2 (queue tables).
+  - Done 22 December 2026: build and start succeeded, `db:migrate` printed exactly that line, and the app was restarted.
+  - What blocked it: `/dev/null` on the server had become an ordinary root-only file, so Git in Plesk failed ("could not open '/dev/null'") and Redeploy kept the old code. Farzin recreated the device as root. **Cause not known yet:** if Git fails this way again, check `ls -l /dev/null` first (it must start with `crw-rw-rw-`).
 - [ ] Check the live site without a session: every page redirects correctly, `/admin` goes to the staff sign-in, search tips and "Inside the book" search show, the reading page refuses an anonymous user (ImpireX)
+  - 22 December 2026: redirects pass on every page tried, `/admin*` goes to the staff sign-in, and the reading page and file refuse an anonymous user. Still open: search tips and "Inside the book" are behind the sign-in, so they are checked with A10.
 - [ ] **[FARZIN] A10:** sign in as a student and as `farzin`, and follow [`library/docs/live-access-check.md`](../../library/docs/live-access-check.md)
 - [ ] Access-denied page: a signed-in student who opens an admin page sees "access denied", not the staff sign-in (open point of D3 and A10)
 - [ ] **[FARZIN] A3: schedule the queue in Plesk** (Scheduled Tasks)
@@ -40,7 +43,7 @@ Week 3 is on GitHub `main` (`3ddcd13`), but the live site still runs week 2 (che
 - [ ] **[FARZIN] A7:** run the language update script on the server database
 - [ ] Email for the queue alert (A5): an email provider and a verified sender, set in Plesk. Empty means no email.
 - [ ] Book files on the server for the "Read" button: copy the text (and PDFs, where allowed) of the first-batch books only, and set `BOOK_TEXT_DIR` and `BOOK_PDF_DIR` in Plesk. Until then every book says "not available yet".
-- [ ] Commit the workspace changes: the plan checklists, the Ninja spec and `moodle/local/questlibrary/launch.php`. Keep `docs/plan/quest-first-batch-texts.tar.gz` (book text) out of Git.
+- [x] Commit the workspace changes: the plan checklists, the Ninja spec and `moodle/local/questlibrary/launch.php`. Keep `docs/plan/quest-first-batch-texts.tar.gz` (book text) out of Git.
 - [ ] **[WAIT → Andrew, after 8 January] C7:** deploy the `launch.php` change to Moodle, so a course page can link straight to one book
 
 ## 2. Finish the 50-book pilot and measure summary quality

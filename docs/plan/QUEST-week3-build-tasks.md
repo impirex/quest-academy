@@ -27,7 +27,7 @@ Priority if time runs short: **1 → 2 → 3 → 4 → 5**. Sections 6 and 7 can
 ## 1. Close the week 2 leftovers and deploy
 
 - [ ] Automatic Plesk connection to the `main` branch (a webhook, or a documented manual Redeploy)
-- [ ] Run the book-queue migration (`0004_book_processing.sql`) on the server database
+- [x] Run the book-queue migration (`0004_book_processing.sql`) on the server database (22 December, with 0005 to 0008)
 - [ ] Schedule it on the server (Plesk Scheduled Tasks)
   - [ ] `node scripts/book-queue.mjs work 500`
   - [ ] `node scripts/book-queue.mjs monitor` once a day (for example 08:00); the worker must not overlap with itself (database lock added, A4)
@@ -65,7 +65,7 @@ Priority if time runs short: **1 → 2 → 3 → 4 → 5**. Sections 6 and 7 can
 - [ ] A direct link to one book from a Moodle course page, with automatic login (item 12 on Manal's list)
   - 18 December 2026: library side done and tested; the `launch.php` change needs deploying to Moodle.
 - [x] Favourites: the page the menu already points to
-  - Reading page items done 18 December 2026 on the app branch `feat/week3` (not yet deployed).
+  - Reading page items done 18 December 2026 on the app branch `feat/week3` (deployed 22 December).
 
 ## 4. Book pipeline
 
@@ -83,7 +83,7 @@ Priority if time runs short: **1 → 2 → 3 → 4 → 5**. Sections 6 and 7 can
 - [x] Ignore diacritics and tatweel
 - [x] Right-to-left display on every page
 - [x] A scanned PDF: the book is found and the extracted text is correct
-  - Done 18 December 2026 (`3ddcd13` on GitHub `main`, not yet deployed): found by "Inside the book" search through its pipeline summary; the summary is correct even though the OCR text is about 17% wrong. See E4.
+  - Done 18 December 2026 (`3ddcd13` on GitHub `main`, deployed 22 December): found by "Inside the book" search through its pipeline summary; the summary is correct even though the OCR text is about 17% wrong. See E4.
 - [x] Advanced search from Manal's list (between other work): AND, OR, NOT, a phrase in quotes, and ISBN search
 - [x] Combined sort and filters on 59,000 rows: an acceptable speed (all under 1 second)
   - Search items done 18 December on the app branch `feat/week3`; details in the remaining-tasks list (E1–E6).
