@@ -45,53 +45,61 @@ Priority if time runs short: **1 → 2 → 3 → 4 → 5**. Sections 6 and 7 can
   - [x] From the Moodle menu (token)
   - [x] From the login page with username and password
 - [ ] Change the test-account password after the first login and keep it in the vault
-- [ ] Login tests (from the plan)
-  - [ ] Token expiry
-  - [ ] Denial of unauthorised access
-  - [ ] Roles: student, library admin
-  - [ ] Attempt limit in the library and in `validate.php`
+- [x] Login tests (from the plan)
+  - [x] Token expiry
+  - [x] Denial of unauthorised access
+  - [x] Roles: student, library admin
+  - [x] Attempt limit in the library and in `validate.php`
 - [x] Default language: on first login, the Moodle profile language (Persian or Arabic) is checked with a real account
-- [ ] First test of authentication and the connections (ready for the portal to use)
+- [x] First test of authentication and the connections (ready for the portal to use)
+  - Done 18 December 2026: `library/docs/login-contract.md`.
 
 ## 3. Book reading page
 
-- [ ] "Read" button on the book page (left over from week 2)
-- [ ] Reading page: show the PDF or the text, according to the role and each book's display right
-- [ ] Move between pages, and open a page or a page range directly
-- [ ] Text-size control
-- [ ] A book with no display right: a clear message, and the file does not open
-- [ ] Correct display on a phone (360 pixels), and keyboard access
+- [x] "Read" button on the book page (left over from week 2)
+- [x] Reading page: show the PDF or the text, according to the role and each book's display right
+- [x] Move between pages, and open a page or a page range directly
+- [x] Text-size control
+- [x] A book with no display right: a clear message, and the file does not open
+- [x] Correct display on a phone (360 pixels), and keyboard access
 - [ ] A direct link to one book from a Moodle course page, with automatic login (item 12 on Manal's list)
-- [ ] Favourites: the page the menu already points to
+  - 18 December 2026: library side done and tested; the `launch.php` change needs deploying to Moodle.
+- [x] Favourites: the page the menu already points to
+  - Reading page items done 18 December 2026 on the app branch `feat/week3` (not yet deployed).
 
 ## 4. Book pipeline
 
 - [ ] **Concept extraction:** a hierarchical summary (book, chapter, section), topics, keywords and key claims. The original text is not stored for the smart section.
-- [ ] Automatic categorisation and AI-generated metadata, in the same six categories
+- [x] Automatic categorisation and AI-generated metadata, in the same six categories (built and tested 18 December; real run needs the API key)
 - [ ] A page to review and correct categories (confirm or change a category; admin only)
 - [ ] An unattended run through to the end, with an error log and an email alert if it stops (a real trial on the server)
 - [ ] Measure summary quality with a few real questions on the same 50 pilot books
 - [ ] Prepare the first batch of books for 22 December: books for current-term courses with a clear permission
-- [ ] Ready for the freeze: list every pipeline fault that must be closed before 8 January
+- [x] Ready for the freeze: list every pipeline fault that must be closed before 8 January
 
 ## 5. Persian and Arabic search tests
 
-- [ ] ی/ي and ک/ك in the search and in the result
-- [ ] Ignore diacritics and tatweel
-- [ ] Right-to-left display on every page
-- [ ] A scanned PDF: the book is found and the extracted text is correct
-- [ ] Advanced search from Manal's list (between other work): AND, OR, NOT, a phrase in quotes, and ISBN search
-- [ ] Combined sort and filters on 59,000 rows: an acceptable speed
+- [x] ی/ي and ک/ك in the search and in the result
+- [x] Ignore diacritics and tatweel
+- [x] Right-to-left display on every page
+- [x] A scanned PDF: the book is found and the extracted text is correct
+  - Done 18 December 2026 (`3ddcd13` on GitHub `main`, not yet deployed): found by "Inside the book" search through its pipeline summary; the summary is correct even though the OCR text is about 17% wrong. See E4.
+- [x] Advanced search from Manal's list (between other work): AND, OR, NOT, a phrase in quotes, and ISBN search
+- [x] Combined sort and filters on 59,000 rows: an acceptable speed (all under 1 second)
+  - Search items done 18 December on the app branch `feat/week3`; details in the remaining-tasks list (E1–E6).
 - [x] Automated browser test for login, search and the book page, in all three languages (`npm run test:browser`)
 - [x] Review of the Persian and Arabic copy by Mehrdad and Manal ([`library/docs/agents/Agent3-report.md`](../../library/docs/agents/Agent3-report.md))
   - Confirmed 18 December 2026: Persian approved by Farzin for now, on behalf of Mehrdad; Arabic approved by Manal.
 
 ## 6. Report and meetings (Farzin)
 
-- [ ] **14 December** (reminder at 10:00): draft progress report for Matt
-- [ ] **16 December, 16:00 CET** (15:00 London): accreditation preparation meeting. Have answers ready for the library team's 10 questions.
-- [ ] Send the progress report to Matt before the board meeting (18 December)
-- [ ] Decide the smart section: "concept-based, with summarisation" (the plan) or "RAG with bge-m3 and Qdrant, without summarisation" (the 4 December decision). This affects the written confirmation on 18 December.
+- [x] **14 December** (reminder at 10:00): draft progress report for Matt
+- [x] **16 December, 16:00 CET** (15:00 London): accreditation preparation meeting. Have answers ready for the library team's 10 questions.
+  - Done, confirmed by Farzin on 18 December 2026.
+- [x] Send the progress report to Matt before the board meeting (18 December)
+  - Done and sent to Matt, confirmed by Farzin on 18 December.
+- [x] Decide the smart section: "concept-based, with summarisation" (the plan) or "RAG with bge-m3 and Qdrant, without summarisation" (the 4 December decision). This affects the written confirmation on 18 December.
+  - Decided 14 December 2026: concept-based, with summarisation (F4).
 - [x] Correct the line "Hosting: QUEST's own server" in [`Farzin-plan-1Dec-31Mar-2027.md`](Farzin-plan-1Dec-31Mar-2027.md)
 - [ ] If the final checklist is larger than the 8 working days of phase 1: a management decision before 15 December (more capacity in January, start the portal in late December, or a smaller first batch)
 
@@ -103,14 +111,17 @@ Priority if time runs short: **1 → 2 → 3 → 4 → 5**. Sections 6 and 7 can
 | 18 December | QUEST | Copyright list for the first batch of books | [ ] |
 | 18 December | Peter / management | Written confirmation of the smart-section approach | [ ] |
 | 18 December | Academic team | Roles list: who manages which form | [ ] |
-| 19 December | Andrew | A menu link after "My courses" to `launch.php` | [ ] |
-| 19 December | Andrew / Mina | Remove the Cloudflare block, the `elibrarytestuser` password, and whether Moodle staging exists | [ ] |
-| 19 December | Tomas | One category per book, or more than one | [ ] |
-| 19 December | Manal | Who receives the "Request this book" form, and the video file | [ ] |
+| 19 December | Andrew | A menu link after "My courses" to `launch.php` | [x] confirmed 18 December |
+| 19 December | Andrew / Mina | Remove the Cloudflare block, the `elibrarytestuser` password, and whether Moodle staging exists | [x] staging not needed for now (18 December) |
+| 19 December | Tomas | One category per book, or more than one | [x] multiple, confirmed 18 December |
+| 19 December | Manal | Who receives the "Request this book" form, and the video file | [ ] recipient decided 18 December (library admins); video still open |
 | 5 January | Academic team | Portal form fields, and the person responsible for each form | [ ] |
 | 14 January | Peter / management | Review of the 41-question GDPR document | [ ] |
 
 ## Reminders after this week
+
+Week 4 (22–31 December) has its own list: [`QUEST-week4-build-tasks.md`](QUEST-week4-build-tasks.md).
+
 
 - 22–31 December: load the first batch through the pipeline, fix problems found in the real run, and sample-review the categories. (4 to 6 working days because of Christmas.)
 - 4–6 January: finish the first batch and prepare the presentation

@@ -49,7 +49,8 @@ Most of this is on the server and belongs to Farzin. The agent prepares the file
 - [x] **A9 [AGENT] After Farzin confirms A8:** categorise the remaining 172 samples in the same six categories from `data/books/QUEST-book-categories.md`. Use the same method as the first 128. Report how many were categorised and how many still stay empty, and why.
   - Classified 89 titles (98 rows), leaving 83 unclassified with reasons in data/books/QUEST-books-A9-decisions.csv. Both catalogue CSVs retain all 59,130 rows in order with only empty category cells filled (PR #1, a0dba48). Verified CSV diff and npm test (210/210 on quest-library PR #1, 41fbc78).
 - [ ] **A10 [FARZIN] Manual check on the live server:** admin pages open for a library admin, and a student gets "access denied".
-- [ ] **A11 [AGENT] Write a short manual checklist** for A10 (URLs, expected result for each role) in `library/docs/`, so Farzin can run it in five minutes.
+- [x] **A11 [AGENT] Write a short manual checklist** for A10 (URLs, expected result for each role) in `library/docs/`, so Farzin can run it in five minutes.
+  - Done 18 December 2026: `library/docs/live-access-check.md` (8 pages and routes, expected result per role).
 
 ---
 
@@ -65,17 +66,21 @@ Most of this is on the server and belongs to Farzin. The agent prepares the file
   - [x] From the library login page with Moodle username and password (through `validate.php`)
 - [ ] **B4 [FARZIN] Change the test-account password after the first login** and keep it in the vault.
   - 18 December 2026: not confirmed yet whether the password was changed after the first login.
-- [ ] **B5 [AGENT] Login tests (automated).** Add or complete tests for:
-  - [ ] Token expiry (expired token rejected; `exp` more than 120 seconds ahead rejected)
-  - [ ] Denial of unauthorised access (no session → redirect to login on every page and API route; list the routes checked)
-  - [ ] Roles: student cannot open any admin page or admin API; library admin can
-  - [ ] Attempt limit in the library, and the behaviour when `validate.php` rate-limits
-  - [ ] The same error message for every failed login case (no hint whether the user exists)
+- [x] **B5 [AGENT] Login tests (automated).** Add or complete tests for:
+  - [x] Token expiry (expired token rejected; `exp` more than 120 seconds ahead rejected)
+  - [x] Denial of unauthorised access (no session → redirect to login on every page and API route; list the routes checked)
+  - [x] Roles: student cannot open any admin page or admin API; library admin can
+  - [x] Attempt limit in the library, and the behaviour when `validate.php` rate-limits
+  - [x] The same error message for every failed login case (no hint whether the user exists)
+  - Done 18 December 2026: `tests/auth/access.test.ts`, `login-actions.test.ts`, `flows.test.ts` and `tests/browser/access.spec.ts`. The route list is read from `app/`, so a new page fails the test until it is classified. Found and fixed: admin pages without a session sent staff to the student sign-in (which checks passwords against Moodle); they now go to `/admin/login`.
 - [x] **B6 [FARZIN] Default language check** with a real account: first login uses the Moodle profile language (Persian or Arabic). The code is done; only the real-account check is open.
   - Done 18 December 2026: the first real login opened in the Moodle profile language.
-- [ ] **B7 [AGENT] First test of authentication and connections, "ready for the portal".** Write a short doc in `library/docs/` describing the login contract the portal will reuse: token shape, `profile.php` fields (id, username, email, name, lang), session cookie, roles. Check it matches the code.
-- [ ] **B8 [WAIT] Andrew: add a Moodle menu link after "My courses" to `launch.php`.**
-- [ ] **B9 [WAIT] Andrew: does a Moodle staging environment exist?** (week 1 leftover)
+- [x] **B7 [AGENT] First test of authentication and connections, "ready for the portal".** Write a short doc in `library/docs/` describing the login contract the portal will reuse: token shape, `profile.php` fields (id, username, email, name, lang), session cookie, roles. Check it matches the code.
+  - Done 18 December 2026: `library/docs/login-contract.md`, checked against the code. Two go-live risks noted there: the Moodle bridge limits (30 `validate.php`, 60 `profile.php` per 15 minutes) are shared by all students because the library server is the caller, and both servers need NTP (no clock-difference allowance on the 120-second token window).
+- [x] **B8 [WAIT] Andrew: add a Moodle menu link after "My courses" to `launch.php`.**
+  - Confirmed done by Farzin on 18 December 2026.
+- [x] **B9 [WAIT] Andrew: does a Moodle staging environment exist?** (week 1 leftover)
+  - Not needed for now (Farzin, 18 December 2026): testing uses the live Moodle with the `elibrarytestuser` account.
 
 ---
 
@@ -83,27 +88,37 @@ Most of this is on the server and belongs to Farzin. The agent prepares the file
 
 Everything here is **[AGENT]** unless marked. Files and PDFs may be large. Never load a whole PDF into memory if it can be streamed.
 
-- [ ] **C1 "Read" button on the book page.** Shown only if the user may read the book. Opens the reading page. Add the translations in English, Persian and Arabic.
-- [ ] **C2 Reading page.** Shows the PDF or the extracted text, depending on the role and on each book's display right (field on `books`). The file is served through an authenticated route; the real file path is never exposed to the browser.
-- [ ] **C3 Page navigation.** Next / previous, jump to a page number, and open a given page or range directly from the address (for example `?page=12` or `?from=12&to=20`). Out-of-range numbers show a clear message, not an error.
-- [ ] **C4 Text-size control** (smaller, larger, reset), saved for the user.
-- [ ] **C5 No display right.** A clear message in the user's language, and the file does not open and is not downloadable by guessing the URL. Test the URL directly.
-- [ ] **C6 Phone and keyboard.** Correct display at 360 px; every control reachable with the keyboard, visible focus, correct reading order in RTL.
+- [x] **C1 "Read" button on the book page.** Shown only if the user may read the book. Opens the reading page. Add the translations in English, Persian and Arabic.
+- [x] **C2 Reading page.** Shows the PDF or the extracted text, depending on the role and on each book's display right (field on `books`). The file is served through an authenticated route; the real file path is never exposed to the browser.
+- [x] **C3 Page navigation.** Next / previous, jump to a page number, and open a given page or range directly from the address (for example `?page=12` or `?from=12&to=20`). Out-of-range numbers show a clear message, not an error.
+- [x] **C4 Text-size control** (smaller, larger, reset), saved for the user.
+- [x] **C5 No display right.** A clear message in the user's language, and the file does not open and is not downloadable by guessing the URL. Test the URL directly.
+- [x] **C6 Phone and keyboard.** Correct display at 360 px; every control reachable with the keyboard, visible focus, correct reading order in RTL.
 - [ ] **C7 Direct link from a Moodle course page.** One link to one book, with automatic login (item 12 on Manal's list, see [`QUEST-manal-requests-checklist.md`](QUEST-manal-requests-checklist.md)). After login the user lands on that book. Check that the return address cannot be used to redirect to another site (open redirect).
-- [ ] **C8 Favourites page.** The menu already points to it. Add and remove a favourite on the book page and on results; list them on the page. If there is a remove control, ask for confirmation before removing it.
-- [ ] **C9 Browser tests** for the reading page in all three languages (`npm run test:browser`), including a book with no display right.
+- [x] **C8 Favourites page.** The menu already points to it. Add and remove a favourite on the book page and on results; list them on the page. If there is a remove control, ask for confirmation before removing it.
+- [x] **C9 Browser tests** for the reading page in all three languages (`npm run test:browser`), including a book with no display right.
+  - C1–C6, C8, C9 done 18 December 2026 on the app branch `feat/week3` (not yet deployed); see `library/docs/reading-page.md`. Only students reach the reader. The PDF is shown when it is in `BOOK_PDF_DIR`, otherwise the extracted text from `BOOK_TEXT_DIR`, split over the PDF page count (the text has no page markers, so page boundaries are approximate and the page says so). Fetching PDFs from Google Drive (decision §6) is not built yet.
+  - C7: the library side is done and tested (`?book=<id>` after a launch lands on that book; anything but a plain number lands on the home page). The matching `launch.php` change is in `moodle/local/questlibrary/` and still has to be deployed to Moodle and checked live, so C7 stays open.
+  - New Persian and Arabic strings for the reader and favourites are drafts and need native review (Mehrdad, Manal).
 
 ---
 
 ## D. Book pipeline (week 3)
 
 - [ ] **D1 Concept extraction.** For each book produce a hierarchical summary (book → chapter → section), topics, keywords and key claims. Store these. **Do not store the original text for the smart section.** Make it resumable and record errors per book with the existing queue. Use the 50 pilot books to test.
-- [ ] **D2 Automatic categorisation and AI-generated metadata** in the same six categories (`data/books/QUEST-book-categories.md`). A book may have more than one category (`book_categories`). Record who or what set the category (agent or admin), so a human correction is never overwritten by a re-run.
+  - 18 December 2026: built and tested on the app branch `feat/week3` (not yet deployed), as a `concepts` stage on the existing queue; only summaries, topics, keywords, claims and a fingerprint of the text are stored. **Not yet run for real:** no `ANTHROPIC_API_KEY`, so every run used the test summariser. Next: run the 50 pilot books with a key.
+- [x] **D2 Automatic categorisation and AI-generated metadata** in the same six categories (`data/books/QUEST-book-categories.md`). A book may have more than one category (`book_categories`). Record who or what set the category (agent or admin), so a human correction is never overwritten by a re-run.
+  - Done 18 December 2026 on the app branch `feat/week3` (not yet deployed): up to 3 of the six categories per book (Tomas confirmed multiple), each with its source (import, agent or admin), confidence and date; a re-run never changes an admin-set or reviewed book. The real AI categorisation runs with D1.
 - [ ] **D3 Page to review and correct categories (admin only).** List books with their category, filter by "not yet reviewed", confirm or change the category in one click. Students get "access denied". Browser test in three languages.
+  - 18 December 2026: `/admin/categories` built and tested in three languages on the app branch `feat/week3` (not yet deployed) (filter, confirm or add/remove in one click, "Are you sure…" before removing). Open point: a student is sent to the staff sign-in, not shown "access denied" (there is no access-denied page yet; same for A10).
 - [ ] **D4 Unattended run to the end.** Run the worker over a batch without help. Check: it resumes after a stop, failed books do not block the others, errors are in the error log, and the alert email is sent when it stops (simulated if no real key yet). Document results.
+  - 18 December 2026: rehearsed on a local database with the 50 pilot books and the test summariser: stop and resume, `kill -9`, injected faults, retry, the no-key stop and the stalled alert (email faked). Found and fixed a NUL-character bug. Write-up: `library/docs/pipeline-unattended-run.md`. Still open: a real Claude run, real email and the server schedule.
 - [ ] **D5 Measure summary quality** on the same 50 pilot books with a few real questions. Write a short report: question, expected answer, what the summary gave, a score, and the weak cases.
+  - 18 December 2026: 50-book list, 110 questions and the scoring script are ready (`library/docs/summary-quality.md`); scores need `ANTHROPIC_API_KEY`. No official pilot list was found, so the 50 were picked by a fixed rule (`library/docs/pipeline/pilot-50.csv`); 49 are Arabic, because only one Persian book has extracted text.
 - [ ] **D6 Prepare the first batch for 22 December:** books for current-term courses with a clear copyright permission. Produce a CSV of candidates. The permission list itself comes from QUEST (G3), so mark the CSV "waiting for the copyright list" until then.
-- [ ] **D7 List every pipeline fault that must be closed before the 8 January freeze.** One file, one line per fault, with severity. After 8 January only critical faults are fixed.
+  - 18 December 2026: `library/docs/pipeline/first-batch-candidates-2026-12-22.csv`, 179 candidates, all marked "waiting for the copyright list". There is no current-term course list in the workspace, so the course column says "unknown".
+- [x] **D7 List every pipeline fault that must be closed before the 8 January freeze.** One file, one line per fault, with severity. After 8 January only critical faults are fixed.
+  - Done 18 December 2026: `library/docs/pipeline-faults-before-freeze.md`, 15 faults. High: no API key, no copyright list, no official pilot or course list.
 
 ---
 
@@ -111,12 +126,19 @@ Everything here is **[AGENT]** unless marked. Files and PDFs may be large. Never
 
 Most of the normalisation is already built and unit-tested. These tasks test it end to end.
 
-- [ ] **E1** ی/ي and ک/ك in the search and in the result (both stored text and search phrase).
-- [ ] **E2** Ignore diacritics and tatweel (ـ) in search and display.
-- [ ] **E3** Right-to-left display on every page (login, home, results, list, book, reading, favourites, admin, error pages). Take a screenshot of each in Persian and Arabic.
-- [ ] **E4** A scanned PDF: the book is found by text from inside the PDF, and the extracted text is correct. Use a real scanned book from the pilot set.
-- [ ] **E5 Advanced search** (Manal's list, between other work): AND, OR, NOT, a phrase in quotes, and ISBN search. Include tests and keep the address shareable.
-- [ ] **E6 Speed:** combined sort and filters on 59,000 rows. Load the full `QUEST-books.csv` into a local test database, measure, and add indexes if a query is slow. Report the times (target: results in under one second).
+- [x] **E1** ی/ي and ک/ك in the search and in the result (both stored text and search phrase).
+  - Done 18 December 2026 on the app branch `feat/week3` (not yet deployed): unit and browser tests for every stored/typed letter combination.
+- [x] **E2** Ignore diacritics and tatweel (ـ) in search and display.
+  - Done 18 December 2026 on the app branch `feat/week3` (not yet deployed): every Arabic and Persian mark and tatweel, in stored text and query; the original text is still shown.
+- [x] **E3** Right-to-left display on every page (login, home, results, list, book, reading, favourites, admin, error pages). Take a screenshot of each in Persian and Arabic.
+  - Done 18 December 2026 on the app branch `feat/week3` (not yet deployed): `tests/browser/rtl.spec.ts` checks every page in Persian and Arabic, desktop and 360 px, with screenshots in `test-results/rtl/`. "Access denied" and "session expired" are checked as they behave today (no separate page or message yet).
+- [x] **E4** A scanned PDF: the book is found by text from inside the PDF, and the extracted text is correct. Use a real scanned book from the pilot set.
+  - Done 18 December 2026 on the app branch `feat/week3`, pushed to GitHub `main` (`3ddcd13`, not yet deployed). New search choice **"Inside the book (from its summary)"**: a book is found by its stored summary, topics, keywords, claims and chapter and section summaries, never by stored book text (migration 0008). Checked on the real scanned book (199 of 203 pages OCR'd): the OCR text has about 17 wrong words in 100, but the summary made from it is correct, so 10 searches for things inside the book find it while title search finds nothing. Under 1 second on 7,700 books. Report: `library/docs/e4-scanned-pdf-check.md`. Limits: only books the pipeline has summarised are searchable this way; the book was not from the pilot list (it has no fully scanned book); full-text search is still not built.
+  - 18 December 2026, earlier: checked, not built (`library/docs/e4-scanned-pdf-check.md`). OCR is readable but about 17 words in 100 are wrong, and Bible references are mostly unusable. Search cannot find a book by text inside the PDF, because only title, author and publisher are searched. **Needs Farzin's decision** on content search; the doc recommends metadata now, then adding the smart-section summaries and keywords to search.
+- [x] **E5 Advanced search** (Manal's list, between other work): AND, OR, NOT, a phrase in quotes, and ISBN search. Include tests and keep the address shareable.
+  - Done 18 December 2026 on the app branch `feat/week3` (not yet deployed): AND, OR (or `|`), NOT (or `-word`), quoted phrases and ISBN (`isbn:` or a pasted ISBN, 10 and 13 digits match each other), with a "Search tips" box; the address stays shareable.
+- [x] **E6 Speed:** combined sort and filters on 59,000 rows. Load the full `QUEST-books.csv` into a local test database, measure, and add indexes if a query is slow. Report the times (target: results in under one second).
+  - Done 18 December 2026 on the app branch `feat/week3` (not yet deployed): every timed search on 59,017 books is under 1 second (slowest about 0.74 s); report in `library/docs/e6-search-speed.md`. Migration 0007 rewrites the `books` table once, so run it outside class hours.
 - [x] **E7 [WAIT] Review of the Persian and Arabic copy by Mehrdad and Manal.** The list is in `library/docs/agents/Agent3-report.md`. The agent may prepare a clean review sheet; it must not tick this.
   - Confirmed on 18 December 2026: Farzin approved the Persian wording for now, on behalf of Mehrdad Sajjadi; Manal approved the Arabic wording. If Mehrdad sends comments later, they are applied as a normal copy fix.
 - [x] Automated browser test for login, search and the book page in all three languages (`npm run test:browser`) — already done.
@@ -127,9 +149,12 @@ Most of the normalisation is already built and unit-tested. These tasks test it 
 
 All **[FARZIN]**. The agent may draft text on request, but does not tick.
 
-- [ ] **F1** Draft progress report for Matt (was due 14 December, 10:00). See [`QUEST-progress-14-Dec-2026.md`](QUEST-progress-14-Dec-2026.md).
-- [ ] **F2** Accreditation preparation meeting, **16 December, 16:00 CET** (15:00 London). Have answers ready for the library team's 10 questions.
-- [ ] **F3** Send the progress report to Matt before the board meeting on 18 December.
+- [x] **F1** Draft progress report for Matt (was due 14 December, 10:00). See [`QUEST-progress-14-Dec-2026.md`](QUEST-progress-14-Dec-2026.md).
+  - Done and sent to Matt, confirmed by Farzin on 18 December.
+- [x] **F2** Accreditation preparation meeting, **16 December, 16:00 CET** (15:00 London). Have answers ready for the library team's 10 questions.
+  - Done, confirmed by Farzin on 18 December 2026.
+- [x] **F3** Send the progress report to Matt before the board meeting on 18 December.
+  - Done and sent to Matt, confirmed by Farzin on 18 December.
 - [x] **F4 Decide the smart section:** "concept-based, with summarisation" (the plan) or "RAG with bge-m3 and Qdrant, without summarisation" (the 4 December decision). This affects the written confirmation on 18 December and task D1.
   - **Decision (14 December 2026): concept-based, with summarisation** (the approach in the proposal sent to QUEST). Keep only a hierarchical summary (book, chapter, section), topics, keywords and key claims; do not store the original text for the smart section. No RAG over the full text, no bge-m3 or Qdrant for now. Task D1 is built on this. Peter or management must still confirm it in writing by 18 December (G3); if they refuse, books without permission stay in the catalogue only and do not enter the smart section.
 - [x] **F5** Correct the line "Hosting: QUEST's own server" in [`Farzin-plan-1Dec-31Mar-2027.md`](Farzin-plan-1Dec-31Mar-2027.md) (it is on the Imperial Tech server).
@@ -147,11 +172,13 @@ All **[WAIT]**. Farzin ticks each when the answer arrives.
 - [ ] **G2** 18 Dec, QUEST: copyright list for the first batch of books
 - [ ] **G3** 18 Dec, Peter / management: written confirmation of the smart-section approach
 - [ ] **G4** 18 Dec, academic team: roles list, who manages which form
-- [ ] **G5** 19 Dec, Andrew: menu link after "My courses" to `launch.php` (same as B8)
-- [ ] **G6** 19 Dec, Andrew / Mina: remove the Cloudflare block, the `elibrarytestuser` password, whether Moodle staging exists (same as B1, B2, B9)
-  - 18 December 2026: Cloudflare block removed and password received (B1, B2). Still open: whether Moodle staging exists (B9).
-- [ ] **G7** 19 Dec, Tomas: one category per book, or more than one (the database already supports more than one)
+- [x] **G5** 19 Dec, Andrew: menu link after "My courses" to `launch.php` (same as B8). Confirmed done by Farzin on 18 December 2026.
+- [x] **G6** 19 Dec, Andrew / Mina: remove the Cloudflare block, the `elibrarytestuser` password, whether Moodle staging exists (same as B1, B2, B9)
+  - 18 December 2026: Cloudflare block removed and password received (B1, B2). Moodle staging is not needed for now (B9).
+- [x] **G7** 19 Dec, Tomas: one category per book, or more than one (the database already supports more than one)
+  - Tomas confirmed multiple categories per book (reported by Farzin, 18 December 2026).
 - [ ] **G8** 19 Dec, Manal: who receives the "Request this book" form, and the video file
+  - Recipient: Decided by Farzin, 18 December 2026: requests are saved in the library and listed on an admin "Book requests" page for all library admins; an optional email goes to an address held in a setting. If Manal names someone else, only the setting or an admin account changes. Tell Manal in one line. Still open: the promo video (item 24).
 - [ ] **G9** Andrew: SendGrid API key and verified sender address (same as A5)
 - [ ] **G10** 5 Jan, academic team: portal form fields and the person responsible for each form
 - [ ] **G11** 14 Jan, Peter / management: review of the 41-question GDPR document

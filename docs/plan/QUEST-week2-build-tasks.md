@@ -111,7 +111,8 @@ Worker details: [`library/docs/agents/BOARD.md`](../../library/docs/agents/BOARD
 - [x] Review of the Persian and Arabic copy by Mehrdad and Manal (the list is in `library/docs/agents/Agent3-report.md`)
   - Confirmed 18 December 2026: Persian approved by Farzin for now, on behalf of Mehrdad; Arabic approved by Manal.
 - [x] Book page: details and source library (design 6)
-- [ ] "Read" button on the book page, with the reading page (next week)
+- [x] "Read" button on the book page, with the reading page (next week)
+  - Done 18 December 2026 on the app branch `feat/week3` (not yet deployed).
 - [x] Error pages: access denied, book not found, session expired
 
 The smart-librarian page (design 5) depends on the smart section. Until then, no button is shown for it.
@@ -138,10 +139,11 @@ Run guide: [`library/docs/book-queue.md`](../../library/docs/book-queue.md). The
 
 ## 8. Follow-up with others
 
-- [ ] **Andrew:** a menu link after "My courses" to `launch.php`
-- [ ] **Andrew:** whether a Moodle staging environment exists
-- [ ] **Tomas:** one category per book, or more than one
+- [x] **Andrew:** a menu link after "My courses" to `launch.php` (confirmed done by Farzin on 18 December 2026)
+- [x] **Andrew:** whether a Moodle staging environment exists (not needed for now, Farzin, 18 December)
+- [x] **Tomas:** one category per book, or more than one (tomas confirmed multiple categories per book (reported by Farzin, 18 December 2026))
 - [ ] **Manal:** who receives the "Request this book" form, and the video file
+  - Recipient decided by Farzin on 18 December (library admins, see G8 in the remaining-tasks list); the video is still open.
 - [x] **Farzin:** confirm that categorisation continues (172 of the 300 samples stayed uncategorised)
   - Approved on 14 December 2026 (A8). A9 categorised 89 of the 172; 83 stay empty, with reasons in `data/books/QUEST-books-A9-decisions.csv`.
 - [x] **Farzin:** correct the line "Hosting: QUEST's own server" in [`Farzin-plan-1Dec-31Mar-2027.md`](Farzin-plan-1Dec-31Mar-2027.md)

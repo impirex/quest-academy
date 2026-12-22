@@ -27,9 +27,16 @@ if ($base === '' || strncmp($base, 'https://', 8) !== 0) {
     exit;
 }
 
+// Optional: a course page can link straight to one library book with launch.php?book=<id>.
+// Only a positive whole number is passed on; the library accepts nothing else either.
+$book = optional_param('book', 0, PARAM_INT);
+
 $token = questlibrary_mint_token((int) $USER->id, $cfg['key']);
 $sep = strpos($base, '?') === false ? '?' : '&';
 $target = $base . $sep . 'token=' . rawurlencode($token);
+if ($book > 0 && $book <= 2147483647) {
+    $target .= '&book=' . $book;
+}
 
 header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
